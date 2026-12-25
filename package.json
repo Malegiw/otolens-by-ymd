@@ -1,0 +1,25 @@
+{
+  "name": "otolens",
+  "version": "4.0.0",
+  "description": "Pemindai mobil dan motor untuk web, iPhone, dan iPad",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tools/check.mjs",
+    "csv": "node tools/csv.mjs",
+    "ios:sync": "npm test && cap sync ios && node tools/prepare-ios.mjs",
+    "ios": "npm run ios:sync && cap open ios",
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}

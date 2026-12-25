@@ -1,0 +1,569 @@
+[
+ {
+  "name": "BYD Atto 1",
+  "type": "Hatchback",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BYD Dolphin",
+  "type": "Hatchback",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BYD Atto 3",
+  "type": "SUV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BYD M6",
+  "type": "MPV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BYD M6 DM",
+  "type": "MPV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Neira",
+  "type": "MPV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Wuling BinguoEV",
+  "type": "Hatchback",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Wuling Cloud EV",
+  "type": "Hatchback",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Wuling Darion EV",
+  "type": "MPV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Wuling Alvez",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Chery E5",
+  "type": "SUV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Chery J6",
+  "type": "SUV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Chery Tiggo Cross",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Chery Tiggo 8",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Jaecoo J5",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Jaecoo J7",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Daihatsu Rocky",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Toyota Yaris Cross",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda WR-V",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mitsubishi Xforce",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mitsubishi Destinator",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mitsubishi Xpander Cross",
+  "type": "MPV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mitsubishi L300",
+  "type": "Pikap",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Fronx",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Grand Vitara",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Baleno",
+  "type": "Hatchback",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Carry",
+  "type": "Pikap",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Stargazer",
+  "type": "MPV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Santa Fe",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Palisade",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Tucson",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kia Sonet",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kia Carens",
+  "type": "MPV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "MG ZS",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "MG 4 EV",
+  "type": "Hatchback",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mazda 2",
+  "type": "Hatchback",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mazda 3",
+  "type": "Hatchback",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mazda CX-3",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mazda CX-30",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Magnite",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Kicks e-Power",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Serena",
+  "type": "MPV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Isuzu Traga",
+  "type": "Pikap",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Isuzu D-Max",
+  "type": "Pikap",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Isuzu MU-X",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BMW X1",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BMW X3",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mercedes-Benz A-Class",
+  "type": "Sedan",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Mercedes-Benz GLC",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda BeAT Street",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Stylo 160",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Forza",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda EM1 e:",
+  "type": "Skuter",
+  "kind": "motor",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Icon e:",
+  "type": "Skuter",
+  "kind": "motor",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CUV e:",
+  "type": "Skuter",
+  "kind": "motor",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CB150 Verza",
+  "type": "Naked",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CB150X",
+  "type": "Adventure",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Sonic 150R",
+  "type": "Bebek",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Supra GTR 150",
+  "type": "Bebek",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CBR250RR",
+  "type": "Sport",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CRF250L",
+  "type": "Trail",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CRF250 Rally",
+  "type": "Adventure",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Super Cub C125",
+  "type": "Bebek",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda CT125",
+  "type": "Bebek",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda ST125 Dax",
+  "type": "Mini",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Honda Monkey",
+  "type": "Mini",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha Gear 125",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha X-Ride 125",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha Fino 125",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha FreeGo 125",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha LEXi LX 155",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha TMAX",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha Vega Force",
+  "type": "Bebek",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha Jupiter Z1",
+  "type": "Bebek",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha R25",
+  "type": "Sport",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Yamaha MT-25",
+  "type": "Naked",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Vespa LX",
+  "type": "Skuter",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki W175",
+  "type": "Naked",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki W230",
+  "type": "Naked",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki KLX 230",
+  "type": "Trail",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki KLX 250",
+  "type": "Trail",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki Ninja ZX-25R",
+  "type": "Sport",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki Ninja ZX-4RR",
+  "type": "Sport",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki Ninja ZX-6R",
+  "type": "Sport",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki Versys-X 250",
+  "type": "Adventure",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Kawasaki Eliminator",
+  "type": "Cruiser",
+  "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ }
+]

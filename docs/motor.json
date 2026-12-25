@@ -1,0 +1,644 @@
+[
+ {
+  "name": "Honda BeAT",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 13900000,
+    "high": 15900000,
+    "url": "https://www.olx.co.id/motor_c87/q-BEAT-2023-BEKAS",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda Scoopy",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 16500000,
+    "high": 18500000,
+    "url": "https://www.olx.co.id/motor_c87/q-honda-scoopy-2023",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha NMAX",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 22350000,
+    "high": 23950000,
+    "url": "https://www.olx.co.id/motor_c87/q-NMAX-2022",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 6050,
+    "high": 7480,
+    "url": "https://www.mudah.my/2022-yamaha-nmax-hq-116562063.htm",
+    "more": "https://www.mudah.my/2022-yamaha-nmax-v2-n-max-n-max-like-new-11kkm-rcb-115985302.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Honda PCX 160",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 22500000,
+    "high": 25850000,
+    "url": "https://www.olx.co.id/motor_c87/q-honda-pcx-160-2022",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda Vario 125",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 17000000,
+    "high": 19900000,
+    "url": "https://www.olx.co.id/motor_c87/q-vario-125-2023-bekas",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 4400,
+    "high": 4950,
+    "url": "https://www.mudah.my/honda-vario-125-17000-km-miliage-2023-116589899.htm",
+    "more": "https://www.mudah.my/2023-honda-vario-125-png-114871365.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Honda Vario 160",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 18300000,
+    "high": 23300000,
+    "url": "https://www.olx.co.id/motor_c87/q-honda-vario-160-2023",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 5480,
+    "high": 6300,
+    "url": "https://www.mudah.my/2023-honda-vario-160-se-vario160-1owner-like-new-115810383.htm",
+    "more": "https://www.mudah.my/honda-vario-160-2023-116484653.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Honda Genio",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 12700000,
+    "high": 14500000,
+    "url": "https://www.olx.co.id/motor_c87/q-GENIO--2022",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda ADV 160",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 28550000,
+    "high": 32500000,
+    "url": "https://www.olx.co.id/motor_c87/q-honda-adv-160-2023",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 6600,
+    "high": 7980,
+    "url": "https://www.mudah.my/2023-honda-adv-160-116533959.htm",
+    "more": "https://www.mudah.my/2023-honda-adv160-adv-160-1owner-like-new-2500km-115553455.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Yamaha Aerox 155",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 18000000,
+    "high": 22500000,
+    "url": "https://www.olx.co.id/items/q-motor-bekas-aerox-2022",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 8288,
+    "high": 8980,
+    "url": "https://www.mudah.my/yamaha-nvx-v2-tahun-2022-116579207.htm",
+    "more": "https://www.mudah.my/2022-yamaha-nvx-std-nvx-v2-nvx-155-like-new-116169373.htm",
+    "source": "Mudah.my",
+    "alias": "Yamaha NVX 155"
+   }
+  }
+ },
+ {
+  "name": "Yamaha Fazzio",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 15000000,
+    "high": 17500000,
+    "url": "https://www.olx.co.id/amp/motor-bekas_c200/q-yamaha-fazzio-2023?filter=m_tipe_eq_motor-bekas-yamaha-fazzio&page=1",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha Grand Filano",
+  "year": 2023,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 16880000,
+    "high": 21000000,
+    "url": "https://www.olx.co.id/motor-bekas_c200/q-grand-filano-2023",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha Mio M3",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 10800000,
+    "high": 11900000,
+    "url": "https://www.olx.co.id/motor_c87/q-MIO-M3-2022",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha XMAX 250",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 48500000,
+    "high": 56000000,
+    "url": "https://www.olx.co.id/amp/motor-bekas_c200/q-xmax-2022%5D?filter=m_engine_capacity_eq_gt-250%2Cm_tipe_eq_motor-bekas-yamaha-Xmax%2Cmake_eq_motor-bekas-yamaha",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 18000,
+    "high": 20500,
+    "url": "https://www.mudah.my/xmax-250-2022-116545400.htm",
+    "more": "https://www.mudah.my/yamaha-xmax-250-2022-utk-dijual-116130333.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Vespa Sprint 150",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 44000000,
+    "high": 48900000,
+    "url": "https://www.olx.co.id/jawa-timur_g2000011/motor-bekas_c200/q-vespa-sprint-2022?filter=m_tipe_eq_motor-bekas-piaggio-Sprint",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 12800,
+    "high": 12800,
+    "url": "https://www.mudah.my/sprint-150abs-tip-top-condition-116341533.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Vespa Primavera 150",
+  "year": 2022,
+  "type": "Skuter",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 37500000,
+    "high": 41000000,
+    "url": "https://www.olx.co.id/jakarta-dki_g2000007/motor-bekas_c200/q-vespa-150-primavera-2022?filter=m_body_eq_scooter",
+    "source": "OLX"
+   },
+   "us": {
+    "low": 4950,
+    "high": 4950,
+    "url": "https://motorcycles.autotrader.com/motorcycles-for-sale/motorcycle-2022-vespa-primavera_150-for-sale",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Honda Supra X 125",
+  "year": 2021,
+  "type": "Bebek",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 13500000,
+    "high": 13500000,
+    "url": "https://www.olx.co.id/limo_g5001327/motor_c87/q-supra-x.125",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda Revo",
+  "year": 2021,
+  "type": "Bebek",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 9000000,
+    "high": 10000000,
+    "url": "https://www.olx.co.id/motor-bekas_c200/q-motor%2C-honda?filter=m_body_eq_standard-regular%2Cm_engine_capacity_eq_lainnya%2Cm_tipe_eq_motor-bekas-honda-revo%2Cmake_eq_motor-bekas-honda",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha MX King",
+  "year": 2022,
+  "type": "Bebek",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 19000000,
+    "high": 19000000,
+    "url": "https://www.olx.co.id/pekanbaru-kota_g4000167/motor-bekas_c200/q-motor%2Cmotor?filter=m_engine_capacity_eq_150-to-250%2Cm_tipe_eq_motor-bekas-yamaha-mx-king%2Cmake_eq_motor-bekas-yamaha",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 5500,
+    "high": 6800,
+    "url": "https://www.mudah.my/selangor/used-motorcycles-for-sale/yamaha/y15zr/2022?sortby=price_asc",
+    "more": "https://www.mudah.my/malaysia/motorcycles-for-sale/yamaha/y15zr/2022?search_include=subject%2Cbody",
+    "source": "Mudah.my",
+    "alias": "Yamaha Y15ZR"
+   }
+  }
+ },
+ {
+  "name": "Suzuki Satria F150",
+  "year": 2021,
+  "type": "Bebek",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 13850000,
+    "high": 13850000,
+    "url": "https://www.olx.co.id/lampung_g2000016/motor-bekas_c200/q-.motor-satria-fu?filter=m_tipe_eq_motor-bekas-suzuki-satria%2Cmake_eq_motor-bekas-suzuki",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda CB150R",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 17900000,
+    "high": 21500000,
+    "url": "https://www.olx.co.id/motor_c87/q-Honda-CB150R-2022?filter=location_eq_1000001&page=1",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda CBR150R",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 17900000,
+    "high": 20450000,
+    "url": "https://www.olx.co.id/motor_c87/q-cbr-150r-2022",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 6480,
+    "high": 7450,
+    "url": "https://www.mudah.my/2022-honda-cbr150r-cbr150-cbr-150r-cbr-150-16k-km-116522697.htm",
+    "more": "https://www.mudah.my/2022-honda-cbr150r-jb-112239490.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Yamaha R15",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 20500000,
+    "high": 25500000,
+    "url": "https://www.olx.co.id/amp/motor-bekas_c200/q-r15-2022?filter=m_body_eq_sport%2Cm_seller_type_eq_seller-type-individu",
+    "source": "OLX"
+   },
+   "my": {
+    "low": 5000,
+    "high": 6800,
+    "url": "https://www.mudah.my/malaysia/used-motorcycles-for-sale/yamaha/yzf-r15/2022?sortby=price_asc",
+    "more": "https://www.mudah.my/2022-yamaha-r15-32k-km-only-buy-ride-condition-116290988.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Kawasaki Ninja 250",
+  "year": 2021,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 43000000,
+    "high": 52800000,
+    "url": "https://www.olx.co.id/motor_c87/q-kawasaki-ninja-250-2021",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Kawasaki KLX 150",
+  "year": 2022,
+  "type": "Trail",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 25000000,
+    "high": 25500000,
+    "url": "https://www.olx.co.id/pancoran-mas_g5001328/motor_c87/q-motor-bekas-klx-150",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Honda CRF150L",
+  "year": 2022,
+  "type": "Trail",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 29850000,
+    "high": 30000000,
+    "url": "https://www.olx.co.id/pujon_g5002236/motor_c87/q-crf-150l",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha WR155R",
+  "year": 2022,
+  "type": "Trail",
+  "kind": "motor",
+  "markets": {
+   "id": {
+    "low": 27500000,
+    "high": 29000000,
+    "url": "https://www.olx.co.id/jakarta-dki_g2000007/motor_c87/q-Yamaha-WR155R",
+    "source": "OLX"
+   }
+  }
+ },
+ {
+  "name": "Yamaha Y16ZR",
+  "year": 2022,
+  "type": "Bebek",
+  "kind": "motor",
+  "markets": {
+   "my": {
+    "low": 6400,
+    "high": 6980,
+    "url": "https://www.mudah.my/yamaha-y16zr-2022-116569722.htm",
+    "more": "https://www.mudah.my/2022-yamaha-y16zr-y16-zr-y-16-zr-like-new-14k-km-116534500.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Honda RS150R",
+  "year": 2022,
+  "type": "Bebek",
+  "kind": "motor",
+  "markets": {
+   "my": {
+    "low": 4500,
+    "high": 4500,
+    "url": "https://www.mudah.my/honda-rs150r-2022-115996208.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Kawasaki Ninja 400",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 5460,
+    "high": 5460,
+    "url": "https://motorcycles.autotrader.com/motorcycles-for-sale/2022-kawasaki-ninja_400-for-sale",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Honda Rebel 500",
+  "year": 2022,
+  "type": "Cruiser",
+  "kind": "motor",
+  "markets": {
+   "my": {
+    "low": 24800,
+    "high": 24800,
+    "url": "https://www.mudah.my/2022-honda-rebel-500-tip-top-condition-115246268.htm",
+    "source": "Mudah.my"
+   }
+  }
+ },
+ {
+  "name": "Yamaha MT-07",
+  "year": 2022,
+  "type": "Naked",
+  "kind": "motor",
+  "markets": {
+   "my": {
+    "low": 26000,
+    "high": 27050,
+    "url": "https://www.mudah.my/yamaha-mt-07-v2-cp2-2022-115820230.htm",
+    "more": "https://www.mudah.my/2022-yamaha-mt-07-jb-115159491.htm",
+    "source": "Mudah.my"
+   },
+   "us": {
+    "low": 6999,
+    "high": 7490,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/yamaha/mt_07/201984315",
+    "more": "https://motorcycles.autotrader.com/motorcycles/2022/yamaha/mt_07/202016217",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Honda Grom",
+  "year": 2022,
+  "type": "Mini",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 3495,
+    "high": 3795,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/honda/grom/202017634",
+    "more": "https://motorcycles.autotrader.com/motorcycles/2022/honda/grom/201996759",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Yamaha YZF-R3",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 5970,
+    "high": 5970,
+    "url": "https://motorcycles.autotrader.com/motorcycles-for-sale/used-yamaha-yzf_r3-for-sale",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Harley-Davidson Street Glide",
+  "year": 2022,
+  "type": "Touring",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 15995,
+    "high": 19000,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/harley_davidson/touring/202025925",
+    "more": "https://motorcycles.autotrader.com/motorcycles/2022/harley_davidson/touring/201956091",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "BMW R 1250 GS",
+  "year": 2022,
+  "type": "Adventure",
+  "kind": "motor",
+  "markets": {
+   "my": {
+    "low": 93200,
+    "high": 93200,
+    "url": "https://www.mudah.my/bmw-r1250-gs-2022-116590847.htm",
+    "source": "Mudah.my"
+   },
+   "us": {
+    "low": 20970,
+    "high": 20970,
+    "url": "https://motorcycles.autotrader.com/motorcycles-for-sale/used-motorcycle-bmw-r1250gs-for-sale",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Kawasaki Z900",
+  "year": 2022,
+  "type": "Naked",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 8499,
+    "high": 8499,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/kawasaki/z900/201993545",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Honda Gold Wing",
+  "year": 2022,
+  "type": "Touring",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 19500,
+    "high": 19500,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/honda/gold_wing/202020096",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Suzuki Hayabusa",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 12900,
+    "high": 15995,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/suzuki/hayabusa/201849505",
+    "more": "https://motorcycles.autotrader.com/motorcycles/2022/suzuki/hayabusa/201954139",
+    "source": "Autotrader"
+   }
+  }
+ },
+ {
+  "name": "Kawasaki Ninja 650",
+  "year": 2022,
+  "type": "Sport",
+  "kind": "motor",
+  "markets": {
+   "us": {
+    "low": 6990,
+    "high": 7495,
+    "url": "https://motorcycles.autotrader.com/motorcycles/2022/kawasaki/ninja_650/202002409",
+    "more": "https://motorcycles.autotrader.com/motorcycles/2022/kawasaki/ninja_650/201749128",
+    "source": "Autotrader"
+   }
+  }
+ }
+]

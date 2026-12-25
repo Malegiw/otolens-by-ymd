@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121314">
+<title>OtoLens, pemindai dan harga mobil motor</title>
+<meta name="description" content="Pindai mobil dan motor dari kamera, foto, dan video. Lihat perkiraan model, harga bekas per tahun dan harga baru di Indonesia.">
+<script>try{const t=JSON.parse(localStorage.getItem('oto1.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/barlow-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="logo-192.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<button id="home" class="brand" aria-label="OtoLens, buka pemindai"><img src="logo.svg" alt="">OtoLens</button>
+<nav aria-label="Halaman">
+<button id="nav-pindai" data-view="pindai" aria-current="page" data-ico="ScanLine">Pindai</button>
+<button id="nav-katalog" data-view="katalog" data-ico="BookOpen">Katalog</button>
+<button id="nav-banding" data-view="banding" data-ico="Compare">Banding<small id="cmpBadge" hidden></small></button>
+<button id="nav-riwayat" data-view="riwayat" data-ico="History">Riwayat</button>
+</nav>
+<div class="prefs">
+<button id="market"></button>
+<div class="seg" id="currency" role="group" aria-label="Mata uang"><button id="idr" aria-label="Rupiah">Rp</button><button id="usd" aria-label="Dolar AS">$</button></div>
+<button id="settings" class="iconbtn" data-ico="Settings" title="Pengaturan"></button>
+</div>
+</div></header>
+
+<main class="wrap" id="scans">
+<div class="intro"><h1>Pindai kendaraan</h1><div class="seg" id="filters" role="group" aria-label="Jenis kendaraan"><button data-filter="all" aria-pressed="true"><span>Semua</span></button><button data-filter="car" data-ico="Car"><span>Mobil</span></button><button data-filter="motor" data-ico="Motorbike"><span>Motor</span></button></div></div>
+<div class="buttons"><button id="import" class="btn" data-ico="ImagePlus">Unggah media</button><button class="btn primary" id="camera" data-ico="Camera">Buka kamera</button></div>
+<section id="screen" class="viewfinder" aria-label="Tampilan pemindai">
+<div id="stage">
+<img id="photo" src="assets/traffic.jpg" alt="Contoh dua motor dan satu mobil di jalan Jakarta" fetchpriority="high" draggable="false">
+<video id="video" playsinline muted disablepictureinpicture hidden></video>
+<canvas id="freeze" hidden></canvas>
+<div id="markers"></div>
+</div>
+<div id="shade"></div>
+<div id="topleft"><div id="mode"></div><button class="glass" title="Kembali ke contoh" id="restore" data-ico="X" hidden></button></div>
+<div id="topright"><button class="glass" id="eye" title="Sembunyikan label" data-ico="Eye"></button><button class="glass" title="Perbesar" id="expand" data-ico="Maximize"></button></div>
+<div id="stream" hidden><button id="play" class="glass" data-ico="Pause" title="Jeda"></button><input id="time" type="range" value="0" min="0" max="1" step="0.05" aria-label="Posisi video"><span id="position"></span><button id="torch" class="glass" data-ico="Torch" title="Nyalakan senter" hidden></button><button id="flip" class="glass" data-ico="SwitchCamera" title="Ganti kamera"></button></div>
+<div id="busy" role="status" hidden></div>
+<div id="drop" hidden>Lepaskan foto atau video di sini</div>
+</section>
+<aside id="results" aria-label="Hasil pindai">
+<div class="sidehead"><h2>Hasil pindai</h2><span id="count"></span><button class="iconbtn" id="add" title="Tandai kendaraan secara manual" data-ico="Plus" hidden></button></div>
+<div id="rows"></div>
+<div class="summary" id="sum"></div>
+<div class="resultacts" id="resultacts"><button class="btn save" id="save" data-ico="Bookmark">Simpan hasil</button><button class="btn" id="share" data-ico="Share">Bagikan</button><button class="btn" id="cmpAll" data-ico="Compare">Bandingkan</button></div>
+</aside>
+<div class="lower">
+<button class="linkbtn" id="info" data-ico="Info">Harga adalah estimasi dan bisa berbeda dari harga transaksi</button>
+<button class="linkbtn" id="fx"></button>
+</div>
+</main>
+<main class="wrap page" id="catalog" hidden></main>
+<main class="wrap page" id="compare" hidden></main>
+<main class="wrap page" id="history" hidden></main>
+<input id="file" type="file" accept="image/*,video/*" hidden>
+<input id="snap" type="file" accept="image/*" capture="environment" hidden>
+<input id="restoreFile" type="file" accept="application/json,.json" hidden>
+<dialog id="sheet" aria-labelledby="heading"></dialog>
+<div id="note" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+OtoLens · Komponen yang digunakan
+YOLOX-Nano, Megvii, Apache-2.0 · yolox.txt
+https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0
+CLIP ViT-B/32, OpenAI, MIT · clip.txt
+https://github.com/openai/CLIP
+ONNX conversion by Xenova, vision_model_q4.onnx split into four consecutive parts.
+https://huggingface.co/Xenova/clip-vit-base-patch32
+models.bin contains normalized CLIP prompt vectors for catalog model names and body types.
+ONNX Runtime Web 1.22.0, Microsoft, MIT · onnxruntime.txt
+Lucide · lucide.txt
+Barlow, Barlow Semi Condensed, The Barlow Project Authors, OFL 1.1 · barlow.txt
+Hairline kernel, Lucas Marques, MIT · hairline.txt
+https://github.com/lucasmarkes/hairline
+hybrid.bin combines the model-name vectors with a regularized linear visual classifier. See references.txt for source images.
+motor-text.bin and motor-visual.bin contain CLIP text features and weights for the motorcycle classifier. See motor.txt for family-level image references.

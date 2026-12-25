@@ -1,0 +1,11 @@
+{
+  "appId": "id.otolens.personal",
+  "appName": "OtoLens",
+  "webDir": "docs",
+  "backgroundColor": "#121314",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "scrollEnabled": true
+  }
+}

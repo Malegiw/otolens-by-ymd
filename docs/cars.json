@@ -1,0 +1,897 @@
+[
+ {
+  "name": "Toyota Fortuner",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 375000000,
+    "high": 420000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/fortuner/year-2021/indonesia"
+   },
+   "my": {
+    "low": 114800,
+    "high": 139800,
+    "url": "https://www.carlist.my/used-cars/2021-toyota-fortuner-2-7-a-4x4-new-model/19138097",
+    "more": "https://www.carlist.my/used-cars/2021-toyota-fortuner-2-8-vrz-suv/19380570"
+   }
+  }
+ },
+ {
+  "name": "Honda HR-V",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 295000000,
+    "high": 355000000,
+    "url": "https://www.mobil123.com/mobil-dijual/honda/hr-v/year-2022/indonesia?page_number=10",
+    "more": "https://www.mobil123.com/mobil-bekas-dijual/honda/hr-v/year-2022/indonesia_jabodetabek_jakarta-pusat?page_size=25",
+    "variant": "Turbo RS"
+   },
+   "my": {
+    "low": 69800,
+    "high": 86999,
+    "url": "https://www.carlist.my/used-cars/2022-honda-hr-v-1-8-rs-full-service-record-under-warranty/19565401",
+    "more": "https://www.carlist.my/used-cars/2022-honda-hr-v-1-5-v-suv-full-service-record-under-warranty-42k-mileage-only/19495324"
+   },
+   "us": {
+    "low": 15790,
+    "high": 22995,
+    "url": "https://www.carfax.com/Used-2022-Honda-HR-V_z38437"
+   }
+  }
+ },
+ {
+  "name": "BMW 320i",
+  "year": 2020,
+  "type": "Sedan",
+  "markets": {
+   "id": {
+    "low": 437500000,
+    "high": 485000000,
+    "url": "https://www.mobil123.com/mobil-dijual/bmw/3-series/320i/year-2020/indonesia"
+   },
+   "my": {
+    "low": 94780,
+    "high": 115000,
+    "url": "https://www.carlist.my/used-cars/2020-bmw-320i-2-0-sport-sedan-full-services-record-bmw-free-warranty/19408389",
+    "more": "https://www.carlist.my/ms/kereta-terpakai/2020-bmw-320i-2-0-sport-sedan-sime-darby-auto-selection-glenmarie-car-for-sale/19460327"
+   }
+  }
+ },
+ {
+  "name": "Toyota Avanza",
+  "year": 2022,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 175000000,
+    "high": 220000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/avanza/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Kijang Innova",
+  "year": 2021,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 285000000,
+    "high": 380000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/kijang-innova/v/year-2021/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Mitsubishi Xpander",
+  "year": 2022,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 195000000,
+    "high": 230000000,
+    "url": "https://www.mobil123.com/mobil-dijual/mitsubishi/xpander/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Honda Brio",
+  "year": 2022,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 135000000,
+    "high": 185000000,
+    "url": "https://www.mobil123.com/mobil-dijual/honda/brio/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Alphard",
+  "year": 2021,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 544500000,
+    "high": 695000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/alphard/year-2021/indonesia"
+   },
+   "my": {
+    "low": 146800,
+    "high": 159999,
+    "url": "https://www.carlist.my/used-cars/2021-toyota-alphard-3-5-mpv-sc-local-spec-full-service-record-by-toyota-malaysia-under-warranty-till-24-01-2027-toyotaalphard/19379875",
+    "more": "https://www.carlist.my/used-cars/2021-toyota-alphard-3-5-sc-mpv-full-service-record-toyota-facelift-2-power-door-pilot-seat-sunroof-360-camera-power-boot/19168228"
+   }
+  }
+ },
+ {
+  "name": "Toyota Rush",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 210000000,
+    "high": 250000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/rush/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Honda CR-V",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 320000000,
+    "high": 365000000,
+    "url": "https://www.mobil123.com/mobil-dijual/honda/cr-v/year-2021/indonesia"
+   },
+   "my": {
+    "low": 81999,
+    "high": 93999,
+    "url": "https://www.carlist.my/used-cars/2021-honda-cr-v-2-0-suv-2wd-facelift-1-year-warranty-1-owner-full-service-record/19281443",
+    "more": "https://www.carlist.my/used-cars/2021-honda-cr-v-1-5-tc-p-1-owner-full-service-record-tiptop-condition/18883011"
+   },
+   "us": {
+    "low": 23608,
+    "high": 23608,
+    "url": "https://www.carfax.com/Research/Honda/CR-V/2021"
+   }
+  }
+ },
+ {
+  "name": "Mitsubishi Pajero Sport",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 375000000,
+    "high": 388000000,
+    "url": "https://www.mobil123.com/mobil-dijual/mitsubishi/pajero-sport/dakar-4x2/year-2021/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Agya",
+  "year": 2021,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 112000000,
+    "high": 134000000,
+    "url": "https://www.mobil123.com/mobil-bekas-dijual/toyota/agya/year-2021/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Camry",
+  "year": 2021,
+  "type": "Sedan",
+  "markets": {
+   "id": {
+    "low": 280000000,
+    "high": 319000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/camry/v/body-Sedan/year-2021/indonesia"
+   },
+   "my": {
+    "low": 103900,
+    "high": 139000,
+    "url": "https://www.carlist.my/used-cars/toyota-camry-2-5-v-jbl-hud-bsm-full-service-yr2021/19498878",
+    "more": "https://www.carlist.my/used-cars/2021-toyota-camry-2-5-v-sedan/19452901"
+   },
+   "us": {
+    "low": 16398,
+    "high": 27080,
+    "url": "https://www.carfax.com/Used-2021-Toyota-Camry_z38056"
+   }
+  }
+ },
+ {
+  "name": "Daihatsu Xenia",
+  "year": 2022,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 165000000,
+    "high": 189000000,
+    "url": "https://www.mobil123.com/mobil-dijual/daihatsu/xenia/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Daihatsu Terios",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 179000000,
+    "high": 189000000,
+    "url": "https://www.mobil123.com/mobil-dijual/daihatsu/terios/year-2021/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Honda Civic",
+  "year": 2020,
+  "type": "Sedan",
+  "markets": {
+   "id": {
+    "low": 290000000,
+    "high": 350000000,
+    "url": "https://www.mobil123.com/mobil-dijual/honda/civic/year-2020/indonesia"
+   },
+   "my": {
+    "low": 63000,
+    "high": 70800,
+    "url": "https://www.carlist.my/ms/kereta-terpakai/2020-honda-civic-1-8-s-sedan/19436537",
+    "more": "https://www.carlist.my/cars-for-sale/honda/civic/malaysia?max_year=2021&min_year=2020"
+   },
+   "us": {
+    "low": 14595,
+    "high": 21995,
+    "url": "https://www.carfax.com/Used-2020-Honda-Civic_z37504"
+   }
+  }
+ },
+ {
+  "name": "Honda City",
+  "year": 2022,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 195000000,
+    "high": 250000000,
+    "url": "https://www.mobil123.com/mobil-dijual/honda/city/indonesia"
+   },
+   "my": {
+    "low": 59888,
+    "high": 67900,
+    "url": "https://www.carlist.my/used-cars/2022-honda-city-1-5-v-sensing-a-full-honda-service-car-king/19524687",
+    "more": "https://www.carlist.my/used-cars/2022-honda-city-1-5-v-with-principal-warranty-up-to-rm300-rebate/19447902"
+   }
+  }
+ },
+ {
+  "name": "Suzuki Ertiga",
+  "year": 2021,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 180000000,
+    "high": 180000000,
+    "url": "https://www.mobil123.com/mobil-dijual/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Honda Jazz",
+  "year": 2020,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 216000000,
+    "high": 249000000,
+    "url": "https://www.mobil123.com/mobil-dijual/honda/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Hyundai Creta",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 189000000,
+    "high": 238000000,
+    "url": "https://www.mobil123.com/mobil-dijual/hyundai/creta/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Yaris",
+  "year": 2021,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 174600000,
+    "high": 220000000,
+    "url": "https://www.mobil123.com/mobil-bekas-dijual/toyota/yaris/year-2021/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Raize",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 180000000,
+    "high": 230000000,
+    "url": "https://www.mobil123.com/mobil-bekas-dijual/toyota/raize/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Daihatsu Sigra",
+  "year": 2022,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 110000000,
+    "high": 135000000,
+    "url": "https://www.mobil123.com/mobil-dijual/daihatsu/sigra/r/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Calya",
+  "year": 2022,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 125000000,
+    "high": 155000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/calya/year-2022/indonesia_jabodetabek"
+   }
+  }
+ },
+ {
+  "name": "Suzuki Jimny",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 370000000,
+    "high": 380000000,
+    "url": "https://www.mobil123.com/mobil-dijual/suzuki/jimny/year-2021/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Innova Zenix",
+  "year": 2023,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 380000000,
+    "high": 580000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/kijang-innova-zenix/year-2023/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Land Cruiser",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 1750000000,
+    "high": 1950000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/land-cruiser/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "BMW X5",
+  "year": 2020,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 725000000,
+    "high": 815000000,
+    "url": "https://www.mobil123.com/mobil-dijual/bmw/x-series/x5/body-SUV/year-2020/indonesia"
+   },
+   "us": {
+    "low": 20352,
+    "high": 31190,
+    "url": "https://www.carfax.com/Used-2020-BMW-X5_z37515"
+   }
+  }
+ },
+ {
+  "name": "Mazda CX-5",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 300000000,
+    "high": 335000000,
+    "url": "https://www.mobil123.com/mobil-dijual/mazda/cx-5/year-2021/indonesia"
+   },
+   "my": {
+    "low": 73800,
+    "high": 89800,
+    "url": "https://www.carlist.my/ms/kereta-terpakai/2021-mazda-cx-5-2-5-full-spec-5-years-warranty/19189813",
+    "more": "https://www.carlist.my/cars-for-sale/mazda/cx-5/malaysia?min_year=2021"
+   },
+   "us": {
+    "low": 17187,
+    "high": 24698,
+    "url": "https://www.carfax.com/Used-2021-Mazda-CX-5_z37912"
+   }
+  }
+ },
+ {
+  "name": "Hyundai Ioniq 5",
+  "year": 2023,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 480000000,
+    "high": 600000000,
+    "url": "https://www.mobil123.com/mobil-dijual/hyundai/ioniq-5/year-2023/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Corolla Cross",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 285000000,
+    "high": 295000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/corolla-cross/year-2022/indonesia"
+   },
+   "my": {
+    "low": 69800,
+    "high": 79800,
+    "url": "https://www.carlist.my/used-cars/2022-toyota-corolla-cross-1-8-g-suv-a-5-tahun-warranty/19749803",
+    "more": "https://www.carlist.my/used-cars/2022-toyota-corolla-cross-1-8-v-suv-fsr-55k-kilometer-warranty-under-by-toyota-msia/19379768"
+   },
+   "us": {
+    "low": 23004,
+    "high": 23004,
+    "url": "https://www.carfax.com/Research/Toyota/Corolla-Cross/2022"
+   }
+  }
+ },
+ {
+  "name": "Mercedes-Benz C200",
+  "year": 2020,
+  "type": "Sedan",
+  "markets": {
+   "id": {
+    "low": 469000000,
+    "high": 479000000,
+    "url": "https://www.mobil123.com/mobil-dijual/mercedes-benz/c-class/c200/year-2020/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Wuling Air EV",
+  "year": 2023,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 100000000,
+    "high": 115000000,
+    "url": "https://www.mobil123.com/mobil-dijual/wuling/air-ev/year-2023/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Honda BR-V",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 190000000,
+    "high": 260000000,
+    "url": "https://www.mobil123.com/mobil-bekas-dijual/honda/br-v/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Suzuki XL7",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 190000000,
+    "high": 210000000,
+    "url": "https://www.mobil123.com/mobil-dijual/suzuki/xl7/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Nissan X-Trail",
+  "year": 2019,
+  "type": "SUV",
+  "markets": {
+   "id": {
+    "low": 260000000,
+    "high": 269100000,
+    "url": "https://www.mobil123.com/mobil-dijual/nissan/x-trail/year-2019/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Daihatsu Ayla",
+  "year": 2022,
+  "type": "Hatchback",
+  "markets": {
+   "id": {
+    "low": 115000000,
+    "high": 118000000,
+    "url": "https://www.mobil123.com/mobil-dijual/daihatsu/ayla/r/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Veloz",
+  "year": 2022,
+  "type": "MPV",
+  "markets": {
+   "id": {
+    "low": 210000000,
+    "high": 260000000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/veloz/year-2022/indonesia"
+   }
+  }
+ },
+ {
+  "name": "Toyota Hilux",
+  "year": 2022,
+  "type": "Pikap",
+  "markets": {
+   "id": {
+    "low": 406830000,
+    "high": 418500000,
+    "url": "https://www.mobil123.com/mobil-dijual/toyota/hilux/year-2022/indonesia"
+   },
+   "my": {
+    "low": 88000,
+    "high": 96000,
+    "url": "https://www.carlist.my/used-cars/2022-toyota-hilux-2-4-v-dual-cab-pickup/19207716",
+    "more": "https://www.carlist.my/used-cars/2022-toyota-hilux-2-4-truck/19548868"
+   }
+  }
+ },
+ {
+  "name": "Honda Accord",
+  "year": 2020,
+  "type": "Sedan",
+  "markets": {
+   "id": {
+    "low": 300000000,
+    "high": 361000000,
+    "url": "https://www.mobil123.com/mobil-bekas-dijual/honda/accord/year-2020/indonesia"
+   },
+   "us": {
+    "low": 19153,
+    "high": 19153,
+    "url": "https://www.carfax.com/Research/Honda/Accord/2020"
+   }
+  }
+ },
+ {
+  "name": "Perodua Myvi",
+  "year": 2022,
+  "type": "Hatchback",
+  "markets": {
+   "my": {
+    "low": 39900,
+    "high": 44888,
+    "url": "https://www.carlist.my/used-cars/2022-perodua-myvi-1-5-h-hatchback/19580540",
+    "more": "https://www.carlist.my/used-cars/otr-2022-perodua-myvi-1-5-h-a-tip-top-full-service-perodua-warranty-till-2027/18847832"
+   }
+  }
+ },
+ {
+  "name": "Perodua Bezza",
+  "year": 2022,
+  "type": "Sedan",
+  "markets": {
+   "my": {
+    "low": 31000,
+    "high": 36800,
+    "url": "https://www.carlist.my/used-cars/2022-perodua-bezza-1-3-x-sedan/19541319",
+    "more": "https://www.carlist.my/used-cars/2022-perodua-bezza-1-3-advance-sedan-a-full-service-record-under-warranty/19413596"
+   }
+  }
+ },
+ {
+  "name": "Proton X50",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "my": {
+    "low": 55888,
+    "high": 63400,
+    "url": "https://www.carlist.my/used-cars/full-proton-service-2022-proton-x50-1-5-tgdi-flagship-a-sunroof-car-king-suv/19558387",
+    "more": "https://www.carlist.my/used-cars-for-sale/proton/x50/year-2022/malaysia"
+   }
+  }
+ },
+ {
+  "name": "Proton Saga",
+  "year": 2022,
+  "type": "Sedan",
+  "markets": {
+   "my": {
+    "low": 23999,
+    "high": 32500,
+    "url": "https://www.carlist.my/used-cars/2022-proton-saga-1-3-premium-a-push-start-reverse-camera-low-mileage-tip-top-condition/19482629",
+    "more": "https://www.carlist.my/used-cars/2022-proton-saga-1-3-premium-s-sedan-full-inspection-1-year-warranty-9-years-loan/19553704"
+   }
+  }
+ },
+ {
+  "name": "Toyota Vios",
+  "year": 2022,
+  "type": "Sedan",
+  "markets": {
+   "my": {
+    "low": 55800,
+    "high": 59000,
+    "url": "https://www.carlist.my/used-cars/2022-toyota-vios-1-5-g-sedan/19444645",
+    "more": "https://www.carlist.my/used-cars/2022-toyota-vios-1-5e-facelift/19395629"
+   }
+  }
+ },
+ {
+  "name": "Perodua Axia",
+  "year": 2022,
+  "type": "Hatchback",
+  "markets": {
+   "my": {
+    "low": 30888,
+    "high": 37800,
+    "url": "https://www.carlist.my/used-cars/2022-perodua-axia-1-0-advance-hatchback-true-2022-year-made/19419464",
+    "more": "https://www.carlist.my/used-cars/2022-perodua-axia-1-0-se-hatchback/19436516"
+   }
+  }
+ },
+ {
+  "name": "Proton X70",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "my": {
+    "low": 47800,
+    "high": 58800,
+    "url": "https://www.carlist.my/kereta-murah/proton/x70/1-5-standard/body-SUV?max_price=50000&type=used",
+    "more": "https://www.carlist.my/used-cars/2022-proton-x70-1-8-tgdi-standard-2wd-suv-a-5-tahun-warranty/19112711"
+   }
+  }
+ },
+ {
+  "name": "BMW 3 Series",
+  "year": 2020,
+  "type": "Sedan",
+  "markets": {
+   "us": {
+    "low": 16499,
+    "high": 35145,
+    "url": "https://www.carfax.com/Used-2020-BMW-3-Series_z37330"
+   }
+  }
+ },
+ {
+  "name": "Toyota Corolla",
+  "year": 2021,
+  "type": "Sedan",
+  "markets": {
+   "us": {
+    "low": 13646,
+    "high": 20688,
+    "url": "https://www.carfax.com/Used-2021-Toyota-Corolla_z37962"
+   }
+  }
+ },
+ {
+  "name": "Toyota RAV4",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 25540,
+    "high": 25540,
+    "url": "https://www.carfax.com/Research/Toyota/RAV4/2021"
+   }
+  }
+ },
+ {
+  "name": "Tesla Model 3",
+  "year": 2022,
+  "type": "Sedan",
+  "markets": {
+   "us": {
+    "low": 19400,
+    "high": 31336,
+    "url": "https://www.carfax.com/Used-2022-Tesla-Model-3_z38796"
+   }
+  }
+ },
+ {
+  "name": "Tesla Model Y",
+  "year": 2022,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 30492,
+    "high": 30492,
+    "url": "https://www.carfax.com/Research/Tesla/Model-Y/2022"
+   }
+  }
+ },
+ {
+  "name": "Ford F-150",
+  "year": 2021,
+  "type": "Pikap",
+  "markets": {
+   "us": {
+    "low": 22080,
+    "high": 40698,
+    "url": "https://www.carfax.com/Used-2021-Ford-F-150_z37955"
+   }
+  }
+ },
+ {
+  "name": "Toyota Tacoma",
+  "year": 2021,
+  "type": "Pikap",
+  "markets": {
+   "us": {
+    "low": 23966,
+    "high": 37895,
+    "url": "https://www.carfax.com/Used-2021-Toyota-Tacoma_z37968"
+   }
+  }
+ },
+ {
+  "name": "Ford Explorer",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 16900,
+    "high": 21108,
+    "url": "https://www.carfax.com/Research/Ford/Explorer/2021"
+   }
+  }
+ },
+ {
+  "name": "Nissan Rogue",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 17676,
+    "high": 17676,
+    "url": "https://www.carfax.com/Research/Nissan/Rogue/2021"
+   }
+  }
+ },
+ {
+  "name": "Toyota Highlander",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 23523,
+    "high": 35393,
+    "url": "https://www.carfax.com/Used-2021-Toyota-Highlander_z37970"
+   }
+  }
+ },
+ {
+  "name": "Chevrolet Silverado 1500",
+  "year": 2021,
+  "type": "Pikap",
+  "markets": {
+   "us": {
+    "low": 29498,
+    "high": 29498,
+    "url": "https://www.carfax.com/Research/Chevrolet/Silverado-1500/2021"
+   }
+  }
+ },
+ {
+  "name": "Jeep Wrangler",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 22739,
+    "high": 23185,
+    "url": "https://www.carfax.com/Research/Jeep/Wrangler/2021"
+   }
+  }
+ },
+ {
+  "name": "Toyota Prius",
+  "year": 2021,
+  "type": "Hatchback",
+  "markets": {
+   "us": {
+    "low": 16798,
+    "high": 25372,
+    "url": "https://www.carfax.com/Used-2021-Toyota-Prius_z37961"
+   }
+  }
+ },
+ {
+  "name": "Ford Mustang",
+  "year": 2021,
+  "type": "Coupé",
+  "markets": {
+   "us": {
+    "low": 35462,
+    "high": 35462,
+    "url": "https://www.carfax.com/Research/Ford/Mustang/2021"
+   }
+  }
+ },
+ {
+  "name": "Hyundai Elantra",
+  "year": 2021,
+  "type": "Sedan",
+  "markets": {
+   "us": {
+    "low": 11999,
+    "high": 18219,
+    "url": "https://www.carfax.com/Used-2021-Hyundai-Elantra_z38112"
+   }
+  }
+ },
+ {
+  "name": "Mercedes-Benz C-Class",
+  "year": 2020,
+  "type": "Sedan",
+  "markets": {
+   "us": {
+    "low": 23819,
+    "high": 23819,
+    "url": "https://www.carfax.com/Research/Mercedes-Benz/C-Class/2020"
+   }
+  }
+ },
+ {
+  "name": "Chevrolet Equinox",
+  "year": 2021,
+  "type": "SUV",
+  "markets": {
+   "us": {
+    "low": 11651,
+    "high": 19557,
+    "url": "https://www.carfax.com/Used-2021-Chevrolet-Equinox_z38081"
+   }
+  }
+ },
+ {
+  "name": "Toyota Sienna",
+  "year": 2021,
+  "type": "MPV",
+  "markets": {
+   "us": {
+    "low": 32575,
+    "high": 32575,
+    "url": "https://www.carfax.com/Research/Toyota/Sienna/2021"
+   }
+  }
+ }
+]

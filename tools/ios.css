@@ -1,0 +1,2 @@
+/* Jarak aman untuk status bar, kamera dan home indicator sudah diatur di docs/style.css. */
+button,a,summary,label {touch-action:manipulation}
