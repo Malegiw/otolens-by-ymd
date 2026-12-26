@@ -32,11 +32,6 @@ for(const path of readdirSync('docs/assets')){
  assert(sw.includes("'./"+name+"'"),name+' not in cache map')
  assert(statSync('docs/'+name).size<25*1024*1024,'File size for upload')
 }
-for (const [p,n] of [['models',c.length*512],['hybrid',c.length*513],['motor-text',b.length*512],['motor-visual',b.length*513]]) {
- const buf=readFileSync('docs/assets/'+p+'.bin')
- assert.equal(buf.length,n*4,p)
- assert(new Float32Array(buf.buffer,buf.byteOffset,n).every(Number.isFinite))
-}
 for(const r of [...c,...b]){
  assert(r.name&&r.year&&r.markets)
  for(const v of Object.values(r.markets)){
@@ -44,13 +39,11 @@ for(const r of [...c,...b]){
   assert.equal(new URL(v.url).protocol,'https:')
  }
 }
-const clip=[0,1,2,3].reduce((n,i)=>n+statSync('docs/assets/clip-0'+i+'.bin').size,0)
-assert.equal(clip,63642858)
 assert.equal(statSync('docs/assets/detect.bin').size,3659407)
 console.log('Berkas web, ikon, konfigurasi iOS dan aset AI lolos pemeriksaan. Katalog berisi '+c.length+' mobil dan '+b.length+' motor.')
 const years=json('docs/years.json'), keys=new Set()
 for(const row of years){
- assert([...c,...b].some(x=>x.name===row.name))
+ assert([...c,...b,...json('docs/katalog.json')].some(x=>x.name===row.name),row.name)
  assert(row.low>0&&row.high>=row.low&&Number.isInteger(row.year))
  assert.equal(new URL(row.url).protocol,'https:')
  const key=[row.name,row.market,row.year].join('/')
@@ -70,7 +63,17 @@ for(const r of fresh){
  assert(/^\d{4}-\d\d$/.test(r.asOf)&&/^\d{4}-\d\d-\d\d$/.test(r.date),r.name)
  assert.equal(new URL(r.url).protocol,'https:')
 }
-for(const x of extra)assert(seen.has(x.name),x.name+' belum punya harga baru')
+const bare=extra.filter(x=>!seen.has(x.name)&&!years.some(y=>y.name===x.name)).map(x=>x.name)
+if(bare.length)console.log(bare.length+' model belum punya acuan harga dan tampil kosong: '+bare.join(', '))
+// Pengenal: urutan barisnya mengikuti cars.json, motor.json, lalu katalog.json
+const known=json('docs/kenal.json'),rows=readFileSync('docs/assets/kenal.bin'),order=[...c,...b,...extra].map(x=>x.name)
+assert.equal(rows.length,known.nama.length*513*4,'Ukuran kenal.bin')
+assert(new Float32Array(rows.buffer.slice(rows.byteOffset,rows.byteOffset+rows.length)).every(Number.isFinite))
+assert.deepEqual(known.nama,order.slice(0,known.nama.length),'Urutan nama berubah. Jalankan tools/pengenal/buat.py')
+if(known.nama.length<order.length)console.log('Belum dikenal pemindai: '+order.slice(known.nama.length).join(', ')+'. Jalankan tools/pengenal/buat.py')
+const parts=readdirSync('docs/assets').filter(f=>/^kenal-\d\d\.bin$/.test(f)),vision=read('docs/vision.js')
+assert.equal(parts.reduce((n,f)=>n+statSync('docs/assets/'+f).size,0),known.ukuran)
+assert(vision.includes('PARTS='+parts.length+',SIZE='+known.ukuran+','),'PARTS dan SIZE di vision.js')
 // Setiap ikon yang disebut di kode harus ada
 const {icons}=await import('../docs/icons.js')
 for(const f of readdirSync('docs').filter(f=>/^(app|ui|detail|katalog|banding|bagikan)\.js$|^index\.html$/.test(f)))for(const [,a,d] of read('docs/'+f).matchAll(/icon\('([A-Za-z0-9]+)'|data-ico="([A-Za-z0-9]+)"/g))assert(icons[a||d],'Ikon '+(a||d)+' di '+f)

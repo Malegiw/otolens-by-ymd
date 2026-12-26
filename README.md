@@ -1,17 +1,18 @@
-# OtoLens • versi 4
+# OtoLens • versi 5
 
 Proyek pemindai mobil dan motor untuk web, iPhone, dan iPad. Aplikasi mengenali kendaraan dari foto, video, atau kamera, lalu membaca estimasi harga dari katalog lokal. Halaman **Katalog**, **Banding** dan **Riwayat** bisa dipakai tanpa kamera. Aplikasi tidak membutuhkan API Claude atau biaya per pemindaian.
 
-## Baru di versi 4
+## Baru di versi 5
 
-- **Katalog** menjadi halaman sendiri dengan 190 model. Saring menurut budget, bodi dan jenis, urutkan menurut harga atau nilai yang paling bertahan, dan pantau model pilihan.
-- **Harga baru** OTR Jakarta untuk 156 model dan 37 tambahan acuan harga bekas per tahun, semuanya dengan sumber dan tanggal. 86 model, termasuk BYD, Chery, Jaecoo dan motor Kawasaki 2026, hanya ada di katalog dan belum dikenal pemindai.
-- Detail kendaraan memuat harga per tahun, selisih dengan harga baru, cek harga penawaran penjual, simulasi cicilan, daftar cek sebelum beli, dan kolom untuk mengisi harga sendiri.
-- **Banding** menaruh sampai tiga kendaraan pada satu skala harga.
-- Hasil pindai bisa dibagikan sebagai gambar. Riwayat bisa diberi catatan, diekspor ke CSV, dan dicadangkan ke perangkat lain.
-- Tampilan baru dengan tema terang, gelap dan otomatis. Label harga berbentuk plat nomor, dengan pita biru untuk kendaraan listrik.
+- **Pengenal baru.** CLIP ViT-B/32 diganti OpenCLIP ViT-B/16. Pada 13 potongan gambar kendaraan, tebakan teratas benar naik dari 3 menjadi 11. Sampelnya kecil dan sebagian dipakai saat menyetel, jadi angka di jalan bisa lebih rendah.
+- **Semua 234 model di katalog ikut dikenali**, termasuk Hyundai Stargazer, Santa Fe, Palisade, Tucson, Staria, Kona Electric dan Ioniq 6. Bawaannya hanya menilai model yang dijual di Indonesia.
+- Bila dugaan lemah, aplikasi menampilkan merek dan tiga pilihan, bukan satu nama yang dipaksakan.
+- Koreksi Anda diingat di perangkat dan membantu pindaian berikutnya. Yang disimpan ciri gambar, bukan foto.
+- Pasar harga tidak lagi memengaruhi dugaan. Bila pasar bukan Indonesia, ada catatan dan tombol untuk kembali.
+- Label harga tembus pandang, tidak meluber, dan lebih ringkas saat banyak kendaraan di layar kecil.
+- 44 model tambahan dan 44 acuan harga bekas baru. 22 model belum punya acuan dan tampil kosong.
 
-Riwayat dan pilihan dari versi 3 tetap terbaca. Model kamera yang sudah tersimpan offline dipindahkan tanpa unduhan ulang.
+Riwayat dan pilihan dari versi 3 dan 4 tetap terbaca. Bila Anda memakai mode offline, simpan ulang model kamera dari Pengaturan karena berkas pengenalnya baru.
 
 ## Mulai di Claude Code
 
@@ -40,7 +41,7 @@ Buka [OtoLens lokal](http://127.0.0.1:4173/) di komputer yang sama. Hentikan ser
 
 1. Aktifkan GitHub Pages sekali saja. Di repo ini buka **Settings → Pages**, pilih **Deploy from a branch**, cabang `main`, folder `/docs`, lalu simpan. Alamatnya https://malegiw.github.io/otolens-by-ymd/. Pages di repo privat memerlukan paket GitHub berbayar, dan situsnya tetap bisa dibuka siapa saja yang punya alamatnya.
 2. Buka alamat HTTPS yang dihasilkan di Safari. Tekan **Bagikan → Tambahkan ke Layar Utama**. Aktifkan **Buka sebagai App Web** bila tersedia lalu tekan **Tambah**. Lakukan di masing-masing perangkat.
-3. Buka dari ikon yang baru. Sambil terhubung ke Wi-Fi, pilih **Pengaturan → Simpan untuk offline**. Pilih **Simpan katalog offline** untuk pencarian manual atau **Simpan katalog + model kamera** untuk pemindaian. Model kamera berukuran sekitar 79 MB.
+3. Buka dari ikon yang baru. Sambil terhubung ke Wi-Fi, pilih **Pengaturan → Simpan untuk offline**. Pilih **Simpan katalog offline** untuk pencarian manual atau **Simpan katalog + model kamera** untuk pemindaian. Model kamera berukuran sekitar 106 MB.
 4. Tunggu konfirmasi, tutup aplikasi dan uji ulang dalam mode pesawat. Cache bisa dibersihkan oleh sistem. Kurs otomatis dan tautan sumber membutuhkan jaringan. Kurs Rp/USD juga bisa diatur manual.
 
 ## Buka proyek iOS di Mac
@@ -60,7 +61,7 @@ Proyek belum ditandatangani atau diuji di perangkat Apple fisik. Repo berisi kod
 
 - **Mode contoh** menampilkan label yang sudah disiapkan. Untuk benar-benar menguji pengenal, buka **Pengaturan → Tentang OtoLens → Pindai ulang foto contoh dengan AI**.
 - Saat kamera aktif, label menunjukkan dugaan merek dan tipe, tahun acuan, serta kisaran harga jika ada. Ketuk label untuk memperbaiki model atau pilih tahun lalu tekan **Gunakan tahun ini**. Tahun produksi asli perlu dikonfirmasi. Pengenal bisa keliru.
-- Data tanggal 24 dan 25 Desember 2026. Pemindai mengenal 65 mobil dan 39 motor. Katalog Indonesia punya acuan untuk 162 model. Harga bekas berasal dari iklan dan pantauan media, sebagian satu rentang untuk dua sampai tiga tahun produksi, dan belum diverifikasi satu per satu. Harga baru berasal dari daftar dealer, situs merek dan media dengan tanggal berbeda, terlihat di bagian **Sumber**. Harga tidak diperbarui otomatis. Kolom kosong berarti belum ada acuan.
+- Data tanggal 24 sampai 26 Desember 2026. Harga bekas berasal dari iklan dan pantauan media, sebagian satu rentang untuk dua sampai tiga tahun produksi, dan belum diverifikasi satu per satu. Harga baru berasal dari daftar dealer, situs merek dan media dengan tanggal berbeda, terlihat di bagian **Sumber**. Harga tidak diperbarui otomatis. Kolom kosong berarti belum ada acuan.
 - Simulasi cicilan memakai bunga flat. Angka 6% hanya contoh dan belum termasuk asuransi, provisi dan biaya admin.
 - Media dianalisis di perangkat. Riwayat dan pilihan pengguna disimpan secara lokal. Repo tidak memuat riwayat pribadi, kamera, kunci API, akun, atau konfigurasi hosting pribadi Anda.
 - Gunakan pemindai saat berhenti atau sebagai penumpang.

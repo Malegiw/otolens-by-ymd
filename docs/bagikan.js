@@ -1,6 +1,7 @@
 // Gambar untuk dibagikan, ekspor CSV, dan cadangan data. Semua dibuat di perangkat.
 import {S,read,write,modelOf,refFor,nameOf,yearOf,yearLabel,priceRange,isEV,markets,fmt,itemPrice,dateVal} from './data.js'
 import {saveFile} from './ui.js'
+import {cleanSamples} from './belajar.js'
 
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const F='Barlow,system-ui,sans-serif',SC='"Barlow Semi Condensed",Barlow,system-ui,sans-serif'
@@ -66,7 +67,7 @@ export function exportCSV(records){
  return saveFile(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}),'OtoLens_Riwayat_'+today()+'.csv','Riwayat OtoLens')
 }
 
-const KEYS=['market','currency','manual','records','custom','fav','compare','credit','checks','theme']
+const KEYS=['market','currency','manual','records','custom','fav','compare','credit','checks','theme','scope','learn']
 export function exportBackup(){
  const data=Object.fromEntries(KEYS.map(k=>[k,read(k,null)]).filter(([,v])=>v!=null))
  return saveFile(new Blob([JSON.stringify({app:'OtoLens',versi:4,dibuat:new Date().toISOString(),data})],{type:'application/json'}),'OtoLens_Cadangan_'+today()+'.json','Cadangan OtoLens')
@@ -93,6 +94,8 @@ export function readBackup(raw){
  if(['IDR','USD'].includes(d.currency))out.currency=d.currency
  if(num(d.manual,0,1e6))out.manual=d.manual
  if(['auto','light','dark'].includes(d.theme))out.theme=d.theme
+ if(['id','all'].includes(d.scope))out.scope=d.scope
+ if(cleanSamples(d.learn))out.learn=cleanSamples(d.learn)
  if(Array.isArray(d.records))out.records=d.records.filter(r=>obj(r)&&Number.isInteger(r.id)&&Object.hasOwn(markets,r.market)&&typeof r.image==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.image)&&Array.isArray(r.boxes)).map(r=>({id:r.id,image:r.image,boxes:r.boxes.slice(0,5).map(cleanBox).filter(Boolean),market:r.market,currency:r.currency==='USD'?'USD':'IDR',total:text(r.total,40)?r.total:'',...(text(r.note,500)&&r.note?{note:r.note}:{})}))
  if(obj(d.custom))out.custom=Object.fromEntries(Object.entries(d.custom).filter(([k,v])=>text(k,90)&&/^[^|]+\|(id|my|us)\|\d{4}$/.test(k)&&obj(v)&&num(v.low,1,1e13)&&num(v.high,v.low,1e13)).map(([k,v])=>[k,{low:v.low,high:v.high,date:/^\d{4}-\d\d-\d\d$/.test(v.date)?v.date:today()}]))
  if(Array.isArray(d.fav))out.fav=d.fav.filter(n=>text(n,60))
@@ -107,6 +110,7 @@ export function applyBackup(d){
  if(d.records)next.records=[...new Map([...read('records',[]),...d.records].map(r=>[r.id,r])).values()].sort((a,b)=>b.id-a.id)
  if(d.custom)next.custom={...read('custom',{}),...d.custom}
  if(d.checks)next.checks={...read('checks',{}),...d.checks}
+ if(d.learn){const seen=new Set();next.learn=[...read('learn',[]),...d.learn].filter(r=>!seen.has(r.v)&&seen.add(r.v)).slice(0,150)}
  if(d.fav)next.fav=[...new Set([...read('fav',[]),...d.fav])]
  return Object.entries(next).every(([k,v])=>write(k,v))
 }

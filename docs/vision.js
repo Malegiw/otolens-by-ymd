@@ -4,9 +4,10 @@ env.wasm.wasmPaths=new URL('./assets/',self.location.href).href
 env.wasm.numThreads=1
 env.wasm.proxy=false
 const options={executionProviders:['wasm'],graphOptimizationLevel:'all',enableCpuMemArena:false}
-let detector, encoder, vectors, hybrid, bikeVectors, bikeHybrid, current, pending
+const PARTS=6,SIZE=90473712,DIM=512
+let detector, encoder, names, current, pending
 async function download(file){
- const response=await fetch('./assets/'+file,{cache:'force-cache'})
+ const response=await fetch('./assets/'+file,{cache:file==='kenal.bin'?'no-cache':'force-cache'})
  if(!response.ok)throw Error(file+' '+response.status)
  return response.arrayBuffer()
 }
@@ -17,19 +18,16 @@ async function loadDetector(){
 }
 async function loadClassifier(){
  if(encoder)return
- hybrid=new Float32Array(await download('hybrid.bin'))
- vectors=new Float32Array(await download('models.bin'))
- bikeVectors=new Float32Array(await download('motor-text.bin'))
- bikeHybrid=new Float32Array(await download('motor-visual.bin'))
- const size=63642858
- let buf=new Uint8Array(size), offset=0
- for(let i=0;i<4;i++){
-  postMessage({stamp:current.stamp,status:'Memuat pengenal model · '+Math.round(offset/1e6)+' / 64 MB'})
-  let v=await download('clip-0'+i+'.bin')
+ names=new Float32Array(await download('kenal.bin'))
+ const buf=new Uint8Array(SIZE)
+ let offset=0
+ for(let i=0;i<PARTS;i++){
+  postMessage({stamp:current.stamp,status:'Memuat pengenal model · '+Math.round(offset/1e6)+' / '+Math.round(SIZE/1e6)+' MB'})
+  const v=await download('kenal-0'+i+'.bin')
   buf.set(new Uint8Array(v),offset)
   offset+=v.byteLength
  }
- if(offset!==size)throw Error('Model belum lengkap')
+ if(offset!==SIZE)throw Error('Model belum lengkap')
  postMessage({stamp:current.stamp,status:'Menyiapkan pengenal model…'})
  encoder=await InferenceSession.create(buf,options)
 }
@@ -64,60 +62,97 @@ function decode(raw,W,H,preferred){
  }
  return out.sort((a,b)=>Number(b.vehicle===preferred)-Number(a.vehicle===preferred)||b.w*b.h-a.w*a.h).slice(0,5).sort((a,b)=>a.x+a.w*.5-b.x-b.w*.5)
 }
-function makePixels(frame,area){
- const {width:W,height:H,data}=frame
- const side=area?224:416,n=side*side,ratio=side/Math.max(W,H)
- const w=area?side:Math.round(W*ratio),h=area?side:Math.round(H*ratio)
- const pix=new Float32Array(3*n)
- if(!area)pix.fill(114)
- let sx=0,sy=0,sw=W,sh=H
- if(area){
-  sx=limit(area.x-area.w*.055)*W;sy=limit(area.y-area.h*.07)*H
-  sw=limit(area.x+area.w*1.055)*W-sx;sh=limit(area.y+area.h*1.07)*H-sy
+// Memperkecil dengan saringan segitiga supaya tulisan kecil di badan kendaraan tidak pecah.
+function weights(from,span,n,max){
+ const scale=span/n,reach=Math.max(1,scale),out=[]
+ for(let i=0;i<n;i++){
+  const mid=from+(i+.5)*scale
+  const a=Math.max(0,Math.floor(mid-reach)),z=Math.min(max,Math.ceil(mid+reach)),w=[]
+  let sum=0
+  for(let j=a;j<z;j++){const v=Math.max(0,1-Math.abs(j+.5-mid)/reach);w.push(v);sum+=v}
+  out.push([a,sum?w.map(v=>v/sum):[1]])
  }
- // Bilinear sampling into planar BGR for YOLOX and normalized RGB for CLIP.
- for(let y=0;y<h;y++){
-  const v=Math.max(0,sy+(y+.5)*sh/h-.5),iy=Math.floor(v),fy=v-iy
-  for(let x=0;x<w;x++){
-   let u=Math.max(0,sx+(x+.5)*sw/w-.5),ix=Math.floor(u),fx=u-ix
-   const a=(iy*W+ix)*4,b=ix<W-1?a+4:a,dy=iy<H-1?W*4:0,k=y*side+x
-   for(let c=0;c<3;c++){
-    let p=(data[a+c]*(1-fx)+data[b+c]*fx)*(1-fy)+(data[a+dy+c]*(1-fx)+data[b+dy+c]*fx)*fy
-    if(area)pix[k+c*n]=(p/255-[.48145466,.4578275,.40821073][c])/[.26862954,.26130258,.27577711][c]
-    else pix[k+(2-c)*n]=p
-   }
-  }
- }
- return {w,h,input:new Tensor('float32',pix,[1,3,side,side])}
+ return out
 }
-async function classify(frame,box,active){
- const {input}=makePixels(frame,box)
- const {image_embeds}=await encoder.run({pixel_values:input})
- const v=image_embeds.data, length=Math.hypot(...v),scores=[]
- const moto=box.vehicle==='motor'
- const names=moto?bikeVectors:vectors, weights=moto?bikeHybrid:hybrid
- const offset=moto?vectors.length/512:0
- for(let i=0;i<names.length/512;i++){
-  let score=0,raw=0
-  for(let k=0;k<512;k++){
-   raw+=v[k]*names[512*i+k]
-   score+=v[k]*weights[513*i+k]
-  }
-  const bonus=active.includes(i+offset)?.021:0
-  scores.push({id:i+offset,score:score/length+weights[513*i+512]+bonus,raw:raw/length+bonus})
+function resample({width:W,height:H,data},x,y,sw,sh,w,h){
+ const cols=weights(x,sw,w,W),rows=weights(y,sh,h,H)
+ const top=rows[0][0],end=Math.min(H,Math.max(...rows.map(r=>r[0]+r[1].length)))
+ const lines=new Float32Array((end-top)*w*3),out=new Float32Array(w*h*3)
+ for(let r=top;r<end;r++)for(let i=0,k=(r-top)*w*3;i<w;i++,k+=3){
+  const [a,ws]=cols[i]
+  let p=(r*W+a)*4,R=0,G=0,B=0
+  for(let j=0;j<ws.length;j++,p+=4){const v=ws[j];R+=data[p]*v;G+=data[p+1]*v;B+=data[p+2]*v}
+  lines[k]=R;lines[k+1]=G;lines[k+2]=B
  }
- scores.sort((a,b)=>b.score-a.score)
- const shortlist=scores.slice(0,5)
- const textual=[...scores].sort((a,b)=>b.raw-a.raw)
- const alt=[...new Set([...shortlist,...textual.slice(0,3)].map(t=>t.id))]
- return {alt,model:scores[0].score<.205?null:alt[0]}
+ for(let i=0;i<h;i++){
+  const [a,ws]=rows[i],k=i*w*3
+  for(let j=0;j<ws.length;j++){
+   const v=ws[j],from=(Math.min(a+j,end-1)-top)*w*3
+   for(let c=0;c<w*3;c++)out[k+c]+=lines[from+c]*v
+  }
+ }
+ return out
+}
+function scene(frame){
+ const {width:W,height:H}=frame,ratio=416/Math.max(W,H),w=Math.round(W*ratio),h=Math.round(H*ratio)
+ const rgb=resample(frame,0,0,W,H,w,h),n=416*416,pix=new Float32Array(3*n).fill(114)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let c=0;c<3;c++)pix[(2-c)*n+y*416+x]=rgb[(y*w+x)*3+c]
+ return {w,h,input:new Tensor('float32',pix,[1,3,416,416])}
+}
+const MEAN=[.48145466,.4578275,.40821073],SD=[.26862954,.26130258,.27577711]
+/* Kendaraan digambar pada kisi 14x14 petak menurut perbandingan sisinya. Petak kosong di tepi
+   tidak dikirim, jadi pengenalan lebih cepat dan bentuk kendaraan tidak berubah. */
+function vehicle(frame,b){
+ const {width:W,height:H}=frame
+ const x=limit(b.x-b.w*.055)*W,y=limit(b.y-b.h*.07)*H,sw=limit(b.x+b.w*1.055)*W-x,sh=limit(b.y+b.h*1.07)*H-y
+ const fit=n=>Math.max(5,Math.min(14,Math.round(n*14/Math.max(sw,sh)))),cols=fit(sw),rows=fit(sh)
+ const w=cols*16,h=rows*16,rgb=resample(frame,x,y,sw,sh,w,h),pix=new Float32Array(3*w*h),keep=[0n]
+ for(let c=0;c<3;c++)for(let i=0;i<w*h;i++)pix[c*w*h+i]=(rgb[i*3+c]/255-MEAN[c])/SD[c]
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)keep.push(BigInt(1+(i+((14-rows)>>1))*14+j+((14-cols)>>1)))
+ return {pixel_values:new Tensor('float32',pix,[1,3,h,w]),keep:new Tensor('int64',BigInt64Array.from(keep),[keep.length])}
+}
+async function embed(frame,box){
+ const {image_embeds}=await encoder.run(vehicle(frame,box)),v=Float32Array.from(image_embeds.data),n=Math.hypot(...v)
+ for(let k=0;k<DIM;k++)v[k]/=n
+ if(!box.emb)return v
+ // Saat kamera bergerak, bidikan sebelumnya ikut dihitung supaya dugaan tidak berganti-ganti.
+ const m=Math.hypot(...box.emb)
+ for(let k=0;k<DIM;k++)v[k]+=box.emb[k]/m*.8
+ const t=Math.hypot(...v)
+ return v.map(x=>x/t)
+}
+// Disimpan 512 byte per kendaraan, dipakai untuk mengingat koreksi pengguna.
+function pack(v){let top=0;for(const x of v)top=Math.max(top,Math.abs(x));return Int8Array.from(v,x=>Math.round(x*127/top))}
+/* Skor = kemiripan dengan nama model + bobot kelaziman + koreksi pengguna yang mirip.
+   Hanya model dalam data.pick yang ikut dinilai. Nama tidak diberikan bila peluangnya rendah. */
+function rank(v,ids,base,learned){
+ const total=names.length/(DIM+1),scores=[]
+ for(const id of ids){
+  const row=id<1000?id:base+id-1000
+  if(row>=total)continue
+  let s=names[row*(DIM+1)+DIM]
+  for(let k=0;k<DIM;k++)s+=v[k]*names[row*(DIM+1)+k]
+  scores.push({id,s})
+ }
+ for(const l of learned){
+  const hit=scores.find(t=>t.id===l.id)
+  if(!hit)continue
+  let near=0
+  for(let k=0;k<DIM;k++)near+=v[k]*l.v[k]
+  near/=Math.hypot(...l.v)
+  hit.add=Math.max(hit.add||0,Math.min(.12,(near-.8)*.8))
+ }
+ for(const t of scores)t.s+=t.add||0
+ scores.sort((a,b)=>b.s-a.s)
+ const sum=scores.reduce((n,t)=>n+Math.exp(100*(t.s-scores[0].s)),0),sure=1/sum
+ return {alt:scores.slice(0,8).map(t=>t.id),odds:scores.slice(0,8).map(t=>Math.exp(100*(t.s-scores[0].s))/sum),sure,model:sure<.55?null:scores[0].id}
 }
 async function processFrame(data){
- const {frame,active,previous,live,stamp}=data
+ const {frame,pick,previous,live,stamp}=data
  let boxes=[]
  try{
   await loadDetector()
-  const {input,w,h}=makePixels(frame)
+  const {input,w,h}=scene(frame)
   const {output}=await detector.run({images:input})
   boxes=decode(output.data,w,h,data.preferred)
   const taken=new Set(),used=new Set()
@@ -130,7 +165,8 @@ async function processFrame(data){
    }
    if(match){
     taken.add(match);used.add(match.color)
-    Object.assign(box,{color:match.color,alt:match.alt,model:match.model,seen:match.seen,year:match.year,yearConfirmed:match.yearConfirmed,manual:match.manual})
+    const {x,y,w:bw,h:bh,...rest}=match
+    Object.assign(box,rest)
    }
   }
   for(const box of boxes)if(box.color===undefined){
@@ -139,11 +175,17 @@ async function processFrame(data){
   if(boxes.length){
    postMessage({boxes,stamp,phase:'detect'})
    await loadClassifier()
-   const order=boxes.filter(b=>!b.manual&&(!b.alt||(Date.now()-b.seen)>4500)).sort((a,b)=>Number(b.vehicle===data.preferred)-Number(a.vehicle===data.preferred)||Number(!!a.alt)-Number(!!b.alt)||b.w*b.h-a.w*a.h)
+   // Dugaan yang sudah yakin cukup dicek ulang sesekali, supaya label tetap mengikuti kendaraan.
+   const due=b=>!b.alt||Date.now()-b.seen>(b.sure>.8?20000:6000)
+   const order=boxes.filter(b=>!b.manual&&due(b)).sort((a,b)=>Number(b.vehicle===data.preferred)-Number(a.vehicle===data.preferred)||Number(!!a.alt)-Number(!!b.alt)||b.w*b.h-a.w*a.h)
    for(const b of order){
     if(!live)postMessage({stamp:current.stamp,status:'Mengenali kendaraan '+(order.indexOf(b)+1)+' dari '+order.length+'…'})
-    const result=await classify(frame,b,active);if(b.model!==result.model){delete b.year;delete b.yearConfirmed}Object.assign(b,result,{seen:Date.now()})
+    const v=await embed(frame,b)
+    const result=rank(v,pick[b.vehicle],data.base,data.learned.filter(l=>l.kind===b.vehicle))
+    if(b.model!==result.model){delete b.year;delete b.yearConfirmed}
+    Object.assign(b,result,{emb:pack(v),seen:Date.now()})
     if(live)break
+    postMessage({boxes,stamp,phase:'detect'})
    }
   }
   postMessage({boxes,stamp,phase:'done'})

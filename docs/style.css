@@ -1,4 +1,4 @@
-/* OtoLens 4. Satu lembar gaya, tanpa lapisan timpaan.
+/* OtoLens 5. Satu lembar gaya, tanpa lapisan timpaan.
    Arah: dunia plat nomor, rambu jalan dan lapak mobil bekas. Permukaan netral, satu aksen
    hijau lensa, dan satu benda terang: label harga berbentuk plat nomor Indonesia. */
 @font-face{font-family:Barlow;src:url(assets/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -140,8 +140,15 @@ nav small{min-width:18px;height:18px;line-height:18px;padding:0 4px;border-radiu
 @keyframes sweep{from{background-position:0 100%}to{background-position:0 0}}
 #markers{z-index:1}
 #markers>svg{position:absolute;width:100%;height:100%;overflow:visible;pointer-events:none}
-.tag{position:absolute;max-width:min(232px,34%);transition:none}
-.tag .n{max-width:100%;font-size:.8125rem;line-height:1.25;overflow-wrap:break-word}
+/* Label di atas foto tembus pandang. Dengan 56% putih, tinta pelat tetap 5 banding 1 di atas foto yang paling gelap. */
+.tag{--glassy:84%;position:absolute;width:max-content;max-width:min(232px,46%);transition:none;background:color-mix(in srgb,var(--plate) var(--glassy),transparent)}
+.tag::after{opacity:.72}
+.tag b{white-space:normal;text-wrap:balance}
+.tag i{color:var(--plate-ink)}
+.tag.ev i{color:var(--on-photo);background:color-mix(in srgb,var(--plate-ev) 88%,transparent)}
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tag{--glassy:56%;-webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5)}}
+@media(prefers-reduced-transparency:reduce){.tag{--glassy:100%}}
+.tag .n{max-width:100%;font-size:.8125rem;line-height:1.25;overflow-wrap:break-word;text-wrap:balance}
 .tag b.na{font:500 .875rem/1.4 var(--ui);white-space:normal}
 .tag.hot,.tag:hover{z-index:1;outline:2px solid var(--c);outline-offset:1px}
 .mark{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%)}
@@ -185,6 +192,9 @@ nav small{min-width:18px;height:18px;line-height:18px;padding:0 4px;border-radiu
 .car .desc strong{font:600 1.125rem/1.3 var(--fig)}
 .car>svg{color:var(--ink-3)}
 .car.hot .desc b{color:var(--accent-ink)}
+.guess{flex:none;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.guess .car{max-height:none;min-height:0;border-bottom:0}
+.notice{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-bottom:4px;padding:8px 8px 8px 12px}
 .summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:16px 0}
 .summary span{color:var(--ink-2);font-size:.9375rem}
 .summary .money{position:static;font:600 1.375rem/1.2 var(--fig);font-variant-numeric:tabular-nums}
@@ -407,13 +417,17 @@ details[open] summary>svg:last-child{transform:rotate(180deg)}
  .viewfinder::before{aspect-ratio:1.24}
  .viewfinder.custom:not(.expanded)::before{aspect-ratio:var(--ar,1.26)}
  #topleft{top:10px;left:10px}#topright{top:10px;right:10px}
- .tag{max-width:33%;padding:7px 9px 7px;border-radius:6px}
+ .tag{max-width:44%;padding:7px 9px 7px;border-radius:6px}
  .tag::after{inset:2px;border-width:1px;border-radius:4px}
  .tag .n{font-size:.75rem;line-height:1.2}
  .tag b{font-size:.9375rem}
  .tag i{font-size:.6875rem}
  .tag b.na{font-size:.8125rem;line-height:1.25}
  .tag.ev i{margin:1px -6px -4px}
+ .tag.mini{padding:4px 7px 5px}
+ .tag.mini .n{font-weight:600}
+ .tag.mini b{font-size:.8125rem;white-space:nowrap}
+ .tag.mini b.na{font-size:.75rem}
  .lower{flex-direction:column;gap:0}
  .lower .linkbtn{justify-content:flex-start}
  .page{padding-block:20px 32px}

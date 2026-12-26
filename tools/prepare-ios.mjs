@@ -49,7 +49,7 @@ edit('app.js',[
  [" worker=new Worker(new URL('vision.js',import.meta.url),{type:'module'})\n worker.onerror=()=>{worker?.terminate();worker=null;if(ongoing)failModel()}",workerStart],
  ["function engine(){","let inlineMode=false\nfunction engine(){"],
  ["if(d.phase==='error'){\n   warning","if(d.phase==='error'){\n   if(!inlineMode){retry();return}\n   warning"],
- ["Unduhan awal model sekitar 79 MB.","Model pengenal disertakan di dalam aplikasi."],
+ ["Unduhan awal model sekitar 106 MB.","Model pengenal disertakan di dalam aplikasi."],
  ["'Simpan untuk offline'","'Akses offline'"],
  ["const swReady='serviceWorker' in navigator?", "const swReady=location.protocol==='https:'&&'serviceWorker' in navigator?"],
  ["async function offlineSetup(){",`async function offlineSetup(){

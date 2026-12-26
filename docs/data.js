@@ -6,7 +6,7 @@ export const [autos,motorcycles,yearRefs,extras,newRefs]=await Promise.all(['car
 
 // Urutan cars sama dengan urutan kelas pengenal dan dipakai riwayat lama. Jangan diubah.
 export const cars=[...autos,...motorcycles]
-// Model khusus katalog tidak dikenal pemindai. Nomornya mulai dari 1000 agar tidak bertabrakan.
+// Model tambahan di katalog.json bernomor mulai dari 1000 agar tidak bertabrakan dengan daftar lama.
 export const EXTRA=1000
 export const modelOf=id=>id==null?undefined:id>=EXTRA?extras[id-EXTRA]:cars[id]
 export const allIds=[...cars.keys(),...extras.map((_,i)=>EXTRA+i)]
@@ -86,6 +86,7 @@ export const newText=r=>r?(r.from?'Mulai ':'')+rangeText(r):'Belum ada'
 export const yearLabel=b=>{
  const y=yearOf(b)
  if(!y)return 'Tahun belum diketahui'
+ if(!b.yearConfirmed&&b.year==null&&!availableYears(modelOf(b.model)).length)return 'Tahun belum dipilih'
  return (refFor(b)?.kind==='new'?'Baru ':b.yearConfirmed?'Tahun ':'Acuan ')+y
 }
 export const dateVal=d=>new Date(d+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})

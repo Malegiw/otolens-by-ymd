@@ -64,7 +64,7 @@
  {
   "name": "Wuling Alvez",
   "type": "SUV",
-  "year": 2026,
+  "year": 2023,
   "markets": {}
  },
  {
@@ -174,19 +174,19 @@
  {
   "name": "Hyundai Stargazer",
   "type": "MPV",
-  "year": 2026,
+  "year": 2023,
   "markets": {}
  },
  {
   "name": "Hyundai Santa Fe",
   "type": "SUV",
-  "year": 2026,
+  "year": 2023,
   "markets": {}
  },
  {
   "name": "Hyundai Palisade",
   "type": "SUV",
-  "year": 2026,
+  "year": 2022,
   "markets": {}
  },
  {
@@ -563,6 +563,275 @@
   "name": "Kawasaki Eliminator",
   "type": "Cruiser",
   "kind": "motor",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Kona Electric",
+  "type": "SUV",
+  "ev": true,
+  "year": 2022,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Staria",
+  "type": "MPV",
+  "year": 2022,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Ioniq 6",
+  "type": "Sedan",
+  "ev": true,
+  "year": 2023,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Venue",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai Grand i10",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Hyundai H-1",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Honda Mobilio",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Honda Freed",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Grand Livina",
+  "type": "MPV",
+  "year": 2019,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Livina",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Nissan March",
+  "type": "Hatchback",
+  "year": 2013,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Juke",
+  "type": "SUV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Terra",
+  "type": "SUV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Nissan Navara",
+  "type": "Pikap",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Datsun GO+ Panca",
+  "type": "MPV",
+  "year": 2016,
+  "markets": {}
+ },
+ {
+  "name": "Wuling Confero",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Wuling Almaz",
+  "type": "SUV",
+  "year": 2022,
+  "markets": {}
+ },
+ {
+  "name": "Wuling Cortez",
+  "type": "MPV",
+  "year": 2021,
+  "markets": {}
+ },
+ {
+  "name": "Mitsubishi Triton",
+  "type": "Pikap",
+  "year": 2021,
+  "markets": {}
+ },
+ {
+  "name": "Mitsubishi Outlander Sport",
+  "type": "SUV",
+  "year": 2017,
+  "markets": {}
+ },
+ {
+  "name": "Toyota Sienta",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Toyota Hiace",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Toyota Voxy",
+  "type": "MPV",
+  "year": 2023,
+  "markets": {}
+ },
+ {
+  "name": "Toyota Vellfire",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Toyota Etios Valco",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki APV",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Ignis",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Karimun Wagon R",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki Swift",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki S-Presso",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Suzuki SX4 S-Cross",
+  "type": "SUV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Daihatsu Gran Max",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Daihatsu Luxio",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Daihatsu Sirion",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Isuzu Panther",
+  "type": "MPV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Ford Ranger",
+  "type": "Pikap",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Ford Everest",
+  "type": "SUV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Kia Seltos",
+  "type": "SUV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Kia Picanto",
+  "type": "Hatchback",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "Chery Omoda 5",
+  "type": "SUV",
+  "year": 2020,
+  "markets": {}
+ },
+ {
+  "name": "MG HS",
+  "type": "SUV",
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BYD Seal",
+  "type": "Sedan",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "BYD Sealion 7",
+  "type": "SUV",
+  "ev": true,
+  "year": 2026,
+  "markets": {}
+ },
+ {
+  "name": "Denza D9",
+  "type": "MPV",
+  "ev": true,
   "year": 2026,
   "markets": {}
  }

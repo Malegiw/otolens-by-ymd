@@ -1595,5 +1595,132 @@
   "asOf": "2026-12",
   "date": "2026-12-25",
   "region": "OTR Jabodetabek dan Banten, sebelum diskon"
+ },
+ {
+  "name": "Hyundai Kona Electric",
+  "low": 565250000,
+  "high": 689550000,
+  "url": "https://www.oto.com/cari/mobil-suv+hyundai",
+  "source": "OTO.com",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "Hyundai Staria",
+  "low": 954800000,
+  "high": 1096000000,
+  "url": "https://www.oto.com/en/mobil-baru/byd/denza-d9/harga-jakarta-pusat",
+  "source": "OTO.com",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "Hyundai Ioniq 6",
+  "low": 1237200000,
+  "high": 1237200000,
+  "from": true,
+  "url": "https://org2.hyundai.com/id/en",
+  "source": "Hyundai Indonesia",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "Harga mulai resmi"
+ },
+ {
+  "name": "Hyundai Venue",
+  "low": 340000000,
+  "high": 340000000,
+  "from": true,
+  "url": "https://org2.hyundai.com/id/en",
+  "source": "Hyundai Indonesia",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "Harga mulai resmi"
+ },
+ {
+  "name": "Mitsubishi Triton",
+  "low": 340000000,
+  "high": 571500000,
+  "url": "https://www.zigwheels.co.id/en/mobil-baru/mitsubishi/triton/harga/jakarta-pusat/",
+  "source": "Zigwheels",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "Toyota Voxy",
+  "low": 630300000,
+  "high": 630300000,
+  "url": "https://www.oto.com/en/cari/mobil-mpv+toyota",
+  "source": "OTO.com",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "Toyota Vellfire",
+  "low": 1868000000,
+  "high": 1868000000,
+  "variant": "HEV",
+  "url": "https://www.oto.com/en/cari/mobil-mpv+toyota",
+  "source": "OTO.com",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "Daihatsu Gran Max",
+  "low": 168750000,
+  "high": 187350000,
+  "variant": "Pikap",
+  "url": "https://www.zigwheels.co.id/en/mobil-baru/daihatsu/gran-max-pu/harga/jakarta-utara/",
+  "source": "Zigwheels",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "BYD Seal",
+  "low": 869000000,
+  "high": 869000000,
+  "variant": "Premium Extended Range",
+  "url": "https://moladin.com/news/daftar-harga-otr-mobil-byd-desember-2026/",
+  "source": "Moladin",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "BYD Sealion 7",
+  "low": 879000000,
+  "high": 879000000,
+  "variant": "Extended",
+  "url": "https://moladin.com/news/daftar-harga-otr-mobil-byd-desember-2026/",
+  "source": "Moladin",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "Denza D9",
+  "low": 950000000,
+  "high": 950000000,
+  "url": "https://www.oto.com/en/mobil-baru/byd/denza-d9/harga-jakarta-pusat",
+  "source": "OTO.com",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
+ },
+ {
+  "name": "MG HS",
+  "low": 460800000,
+  "high": 460800000,
+  "from": true,
+  "url": "https://www.oto.com/en/mobil-baru/byd/sealion-7/harga-jakarta-pusat",
+  "source": "OTO.com",
+  "asOf": "2026-12",
+  "date": "2026-12-26",
+  "region": "OTR Jakarta"
  }
 ]

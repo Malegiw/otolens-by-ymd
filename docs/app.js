@@ -1,10 +1,11 @@
-import {S,read,write,cars,autos,motorcycles,extras,modelOf,allIds,markets,refFor,availableYears,hasPrice,typeOf,nameOf,rate,fmt,itemPrice,priceRange,yearLabel,yearOf,dateVal,isEV,newPrice,newText,newRefs} from './data.js'
+import {S,EXTRA,read,write,cars,autos,modelOf,allIds,markets,refFor,availableYears,hasPrice,typeOf,nameOf,rate,fmt,itemPrice,priceRange,yearLabel,yearOf,dateVal,isEV,newPrice,newText,newRefs} from './data.js'
 import {$,icon,esc,flag,kindIcon,toast,modal,option,seg} from './ui.js'
 import {detail as showDetail,hooks,plate,toggleCompare,inCompare} from './detail.js'
 import {renderCatalog,search} from './katalog.js'
 import {renderCompare,compareHooks} from './banding.js'
 import {shareImage,exportCSV,exportBackup,readBackup,applyBackup} from './bagikan.js'
 import {parkir} from './parkir.js'
+import {samples,remember,forget} from './belajar.js'
 
 document.querySelectorAll('[data-ico]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.ico));if(b.title)b.setAttribute('aria-label',b.title)})
 const colors=['#c0fb58','#63e5ff','#ffce60','#fca6de','#c5b4ff']
@@ -23,6 +24,7 @@ for(const btn of filters)btn.onclick=()=>{
 }
 
 let records=read('records',[]),saved=null
+let scope=read('scope','id')==='all'?'all':'id'
 const photo=$('photo'),video=$('video'),freeze=$('freeze'),screen=$('screen'),sheet=$('sheet'),stage=$('stage')
 let kind='demo',boxes=[],objectURL=null,live=false,display=true,expanded=false,placing=false,stamp=0,worker,ongoing=false,warning='',lastTick=0
 let runTimer,requesting=0
@@ -52,6 +54,14 @@ function prefs(){
  $('fx').innerHTML=icon('ArrowRightLeft')+'1 USD = '+fmt(rate(),'IDR')+(S.manual?', manual':'')+icon('ChevronDown')
  $('cmpBadge').hidden=!S.compare.length;$('cmpBadge').textContent=S.compare.length
 }
+const short=id=>{const n=nameOf(modelOf(id));return n.startsWith('Mercedes-Benz ')?n.slice(14):n.slice(n.indexOf(' ')+1)}
+// Merek disebut bila hampir semua kemungkinan teratas satu merek.
+function brandOf(b){
+ const sum={}
+ b.odds?.forEach((p,i)=>{const k=nameOf(modelOf(b.alt[i])).split(' ')[0];sum[k]=(sum[k]||0)+p})
+ return Object.keys(sum).find(k=>sum[k]>=.6)
+}
+const unsure=b=>!modelOf(b.model)&&b.alt?.length>1
 function layout(){
  if($('scans').hidden)return
  const [w,h]=dims(source()),W=screen.clientWidth,H=screen.clientHeight
@@ -69,39 +79,40 @@ function layout(){
  let lines='',dots='',rects=[]
  const panel=$('markers')
  const selected=shown()
+ // Bidang sempit dengan banyak kendaraan memakai label ringkas: tipe dan harga saja.
+ const dense=width<570&&(selected.length>3||selected.length>2&&height<260)
  panel.innerHTML=selected.map(b=>{
   const i=boxes.indexOf(b)
   const c=modelOf(b.model),n=itemPrice(b)
-  const name=c?(esc(nameOf(c))+(kind!=='demo'&&!b.manual&&!b.example?'?':'')):(typeOf(b)==='motor'?'Motor ':'Mobil ')+(i+1)
-  const price=c?priceRange(b):b.alt||!ongoing?'Pilih model':'Memindai…'
+  const maybe=unsure(b)
+  const name=c?(esc(nameOf(c))+(kind!=='demo'&&!b.manual&&!b.example?'?':'')):maybe?esc(brandOf(b)||'Belum yakin'):(typeOf(b)==='motor'?'Motor ':'Mobil ')+(i+1)
+  const price=c?priceRange(b):maybe?esc(short(b.alt[0]))+' atau '+esc(short(b.alt[1]))+'?':b.alt||!ongoing?'Pilih model':'Memindai…'
+  if(dense)return '<button class="plate tag mini" data-i="'+i+'" style="--c:'+colors[b.color]+'"><span class="n">'+(c?esc(short(b.model))+(kind!=='demo'&&!b.manual&&!b.example?'?':''):name)+'</span><b class="'+(n==null?'na':'')+'">'+(c?(n==null?'Tanpa harga':price.replace(/^Rp /,'')):maybe?'Pilih tipe':price)+'</b></button>'
   return '<button class="plate tag'+(isEV(c)?' ev':'')+'" data-i="'+i+'" style="--c:'+colors[b.color]+'"><span class="n">'+name+'</span><b class="'+(n==null?'na':'')+'">'+price+'</b>'+(c?'<i>'+yearLabel(b)+'</i>':'')+'</button>'
  }).join('')
- const collides=(l,t,w,h)=>rects.some(r=>l<r.l+r.w+5&&l+w+5>r.l&&t<r.t+r.h+5&&t+h+5>r.t)
+ const gap=dense?3:5
+ const collides=(l,t,w,h)=>rects.some(r=>l<r.l+r.w+gap&&l+w+gap>r.l&&t<r.t+r.h+gap&&t+h+gap>r.t)
  const clip=(n,max,min=5)=>Math.max(min,Math.min(n,max))
  const isSmall=width<570
  panel.classList.toggle('tight',isSmall)
- const topBound=stage.offsetTop>60?5:(isSmall?49:68)
+ const topBound=Math.max(5,(isSmall?54:68)-stage.offsetTop)
  const bottom=height-($('stream').hidden?6:64)
  const tagElements=[...panel.children]
+ const spots=selected.map(b=>[clip((b.x+b.w*.49)*mw+(width-mw)/2,width-10,10),clip((b.y+b.h*.38)*mh+(height-mh)/2,height-10,10)])
  selected.forEach((b,k)=>{
   const i=boxes.indexOf(b)
   const col=colors[b.color],tag=tagElements[k],tw=tag.offsetWidth,th=tag.offsetHeight
-  let x=clip((b.x+b.w*.49)*mw+(width-mw)/2,width-10,10),y=clip((b.y+b.h*.38)*mh+(height-mh)/2,height-10,10)
+  const [x,y]=spots[k]
   let top=(b.y*mh+(height-mh)/2)-th-(isSmall?13:22)
   if((kind==='demo'||b.example)&&b.color<=2)top=height*((b.mixed?(width<570?[.37,.26,.37]:[.32,.235,.32]):width<570?[.428,.28,.453]:[.37,.245,.395])[b.color]||.32)-th
-  let left=clip(x-tw/2,width-tw-6,6)
+  const left=clip(x-tw/2,width-tw-6,6)
   top=clip(top,bottom-th,topBound)
-  let best=null
-  for(let t of [top,topBound,y+20,(b.y+b.h)*mh+(height-mh)/2+9,top-th-9,bottom-th,top+th+9]){
-   t=clip(t,bottom-th,topBound)
-   for(let dx of [0,-.18,.18,-.38,.38,-.6,.6,-1,1]){
-    const l=clip(left+dx*tw,width-tw-6,6)
-    if(!collides(l,t,tw,th)&&!(x>l-8&&x<l+tw+8&&y>t-14&&y<t+th+14)&&t+th<=bottom+1){
-     best={l,t,w:tw,h:th};break
-    }
-   }
-   if(best)break
-  }
+  // Tempat kosong terdekat dari kendaraannya, tanpa menutup label lain atau titik mana pun.
+  const free=(l,t)=>!collides(l,t,tw,th)&&spots.every(([u,v])=>u<l-9||u>l+tw+9||v<t-12||v>t+th+12)
+  let best=null,cost=1e9
+  const offer=(l,t)=>{const d=Math.abs(l-left)*2.4+Math.abs(t-top)*(t>y?1.25:1);if(d<cost&&free(l,t)){cost=d;best={l,t,w:tw,h:th}}}
+  offer(left,top)
+  if(!best)for(let t=topBound;t<=bottom-th;t+=3)for(let l=6;l<=width-tw-6;l+=4)offer(l,t)
   if(!best){tag.hidden=true}else{
    const {l,t}=best
    rects.push(best)
@@ -137,9 +148,12 @@ function results(){
   if(price!=null){total+=Math.round(price);n++}
   let preview=b.thumb||thumb(b,230)
   if(!live)b.thumb=preview
-  return '<button class="car" data-i="'+i+'" style="--c:'+colors[b.color]+'"><img alt="" class="thumb" src="'+preview+'"><span class="desc"><b>'+(c?esc(nameOf(c)):(typeOf(b)==='motor'?'Motor ':'Mobil ')+(i+1))+'</b><span>'+(c?yearLabel(b)+', '+c.type+(kind!=='demo'&&!b.manual&&!b.example?', dugaan':''):b.alt?'Perlu konfirmasi':'Model belum dipilih')+'</span><strong>'+(price!=null?priceRange(b):c?(newPrice(c)?'Baru '+newText(newPrice(c)):'Belum ada harga'):ongoing&&!b.alt?'Memindai…':'Pilih model')+'</strong></span>'+icon('ChevronRight')+'</button>'
+  const maybe=unsure(b)
+  const row='<button class="car" data-i="'+i+'" style="--c:'+colors[b.color]+'"><img alt="" class="thumb" src="'+preview+'"><span class="desc"><b>'+(c?esc(nameOf(c)):maybe&&brandOf(b)?esc(brandOf(b)):(typeOf(b)==='motor'?'Motor ':'Mobil ')+(i+1))+'</b><span>'+(c?yearLabel(b)+', '+c.type+(kind!=='demo'&&!b.manual&&!b.example?', dugaan':''):maybe?'Tipenya belum yakin. Mana yang benar?':b.alt?'Perlu konfirmasi':'Model belum dipilih')+'</span>'+(maybe?'':'<strong>'+(price!=null?priceRange(b):c?(newPrice(c)?'Baru '+newText(newPrice(c)):'Belum ada harga'):ongoing&&!b.alt?'Memindai…':'Pilih model')+'</strong>')+'</span>'+icon('ChevronRight')+'</button>'
+  return maybe?'<div class="guess">'+row+'<div class="chips">'+b.alt.slice(0,3).map(id=>'<button class="chip" data-i="'+i+'" data-pick="'+id+'">'+esc(short(id))+'</button>').join('')+'<button class="chip" data-i="'+i+'">Lainnya</button></div></div>':row
  }).join('')
  if(warning)results.insertAdjacentHTML('beforeend','<p class="hint">'+warning+'</p>')
+ if(S.market!=='id')results.insertAdjacentHTML('afterbegin','<div class="well notice"><p class="hint">Harga memakai pasar '+markets[S.market].name+'.</p><button class="chip" id="toId">Pakai Indonesia</button></div>')
  $('sum').innerHTML='<span>'+(n===selected.length?'Total estimasi':n?'Total '+n+' unit':'Harga acuan')+'</span><strong class="money">'+(n?fmt(total):'Belum tersedia')+'</strong>'
 }
 function paint(){
@@ -203,9 +217,16 @@ function applyTheme(){
 lightNow.addEventListener('change',applyTheme);applyTheme()
 
 function settings(){
- modal('Pengaturan','<div class="field"><span>Tampilan</span>'+seg('themeSeg','Tampilan',[['auto','Otomatis','Auto'],['light','Terang','Sun'],['dark','Gelap','Moon']],theme)+'</div><div class="stack">'+option('country',icon('Globe'),'Pasar harga',markets[S.market].name)+option('exchange',icon('ArrowRightLeft'),'Kurs mata uang',fmt(rate(),'IDR')+' per USD, '+(S.manual?'manual':dateVal(S.rates.date)))+option('offline',icon('Offline'),'Simpan untuk offline','Katalog dan model lokal')+option('backup',icon('Archive'),'Cadangkan dan pulihkan','Pindahkan riwayat dan harga Anda ke perangkat lain')+option('method',icon('Info'),'Tentang OtoLens','Cara kerja dan sumber harga')+'</div>')
+ modal('Pengaturan','<div class="field"><span>Tampilan</span>'+seg('themeSeg','Tampilan',[['auto','Otomatis','Auto'],['light','Terang','Sun'],['dark','Gelap','Moon']],theme)+'</div><div class="field"><span>Model yang dikenali</span>'+seg('scopeSeg','Model yang dikenali',[['id','Dijual di Indonesia'],['all','Semua negara']],scope)+'</div><div class="stack">'+option('country',icon('Globe'),'Pasar harga',markets[S.market].name)+option('exchange',icon('ArrowRightLeft'),'Kurs mata uang',fmt(rate(),'IDR')+' per USD, '+(S.manual?'manual':dateVal(S.rates.date)))+option('offline',icon('Offline'),'Simpan untuk offline','Katalog dan model lokal')+option('backup',icon('Archive'),'Cadangkan dan pulihkan','Pindahkan riwayat dan harga Anda ke perangkat lain')+option('learned',icon('Pencil'),'Koreksi yang diingat',samples().length?samples().length+' contoh di perangkat ini':'Belum ada')+option('method',icon('Info'),'Tentang OtoLens','Cara kerja dan sumber harga')+'</div>')
  $('themeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.v;write('theme',theme);applyTheme();$('themeSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ $('scopeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.v;write('scope',scope);$('scopeSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ $('learned').onclick=learnedList
  $('country').onclick=chooseMarket;$('exchange').onclick=exchange;$('method').onclick=method;$('offline').onclick=offlineSetup;$('backup').onclick=backup
+}
+function learnedList(){
+ const count=new Map();for(const l of samples())count.set(l.id,(count.get(l.id)||0)+1)
+ modal('Koreksi yang diingat','<p>Setiap kali Anda membetulkan model, ciri kendaraannya disimpan di perangkat ini, tanpa foto. Kendaraan yang mirip lalu lebih mudah dikenali.</p>'+(count.size?'<div class="well">'+[...count].map(([id,n])=>'<div class="between"><span>'+esc(nameOf(modelOf(id)))+'</span><span class="hint">'+n+' contoh</span></div>').join('')+'</div><button class="btn danger" id="forget">'+icon('Trash2')+'Hapus semua koreksi</button>':'<p class="hint">Belum ada koreksi.</p>'))
+ if($('forget'))$('forget').onclick=()=>{forget();learnedList()}
 }
 function backup(){
  const own=Object.keys(S.custom).length
@@ -223,7 +244,7 @@ $('restoreFile').onchange=async e=>{
  location.reload()
 }
 function method(){
- modal('Tentang OtoLens','<h3>Cara memindai</h3><p>Buka kamera atau pilih foto maupun video. Pilih Semua untuk mendeteksi mobil dan motor sekaligus, atau pilih satu jenis. Arahkan kamera ke kendaraan yang tampak jelas. Video beresolusi rendah dapat menghasilkan dugaan yang keliru. Jeda pada gambar yang tajam, lalu ketuk label untuk memperbaiki model. Gunakan saat berhenti atau sebagai penumpang.</p><h3>Model dan tahun</h3><p>Label pada mode contoh sudah disiapkan. Tanda tanya pada label berarti dugaan. Media dipindai di perangkat dengan YOLOX dan CLIP, hasilnya dugaan dari '+cars.length+' model. '+extras.length+' model lain di katalog belum dikenal pemindai, tetapi bisa dipilih sendiri. Tahun yang muncul otomatis adalah tahun acuan harga, bukan tahun produksi. Ketuk label dan pilih tahun sesuai STNK.</p><h3>Harga bekas</h3><p>Dikumpulkan 24 sampai 25 Desember 2026 dari iklan dan pantauan Mobil123, OLX, Moladin, Bisnis.com, VIVA, Suara.com, Otosia, Carlist.my, Mudah.my, CARFAX dan Autotrader. Angkanya harga penawaran, sebagian bisa berupa harga kredit. Kondisi, lokasi, tipe dan jarak tempuh mengubah nilainya. Jika tahun tidak ada di data, harga dikosongkan. Anda bisa mengisinya sendiri.</p><h3>Harga baru</h3><p>'+newRefs.length+' model punya harga OTR Jakarta dari daftar yang terbit sampai Desember 2026. Tanggal tiap daftar tertulis di bagian Sumber. Harga tidak diperbarui otomatis.</p><h3>Privasi</h3><p>Foto dan video diproses di browser. Unduhan awal model sekitar 79 MB. Hanya hasil yang Anda simpan yang masuk ke riwayat lokal. Permintaan kurs ke Frankfurter tidak menyertakan foto.</p><button class="btn" id="testCar">Pindai ulang foto contoh dengan AI</button><p class="links"><a href="licenses/index.txt" target="_blank" rel="noopener">Komponen dan lisensi</a><a href="licenses/references.txt" target="_blank" rel="noopener">Referensi visual mobil</a><a href="licenses/motor.txt" target="_blank" rel="noopener">Referensi visual motor</a></p>',true)
+ modal('Tentang OtoLens','<h3>Cara memindai</h3><p>Buka kamera atau pilih foto maupun video. Pilih Semua untuk mendeteksi mobil dan motor sekaligus, atau pilih satu jenis. Arahkan kamera ke kendaraan yang tampak jelas. Video beresolusi rendah dapat menghasilkan dugaan yang keliru. Jeda pada gambar yang tajam, lalu ketuk label untuk memperbaiki model. Gunakan saat berhenti atau sebagai penumpang.</p><h3>Model dan tahun</h3><p>Label pada mode contoh sudah disiapkan. Tanda tanya pada label berarti dugaan. Media dipindai di perangkat dengan YOLOX dan OpenCLIP, hasilnya dugaan dari '+candidates().car.length+' mobil dan '+candidates().motor.length+' motor. Bila dugaannya lemah, OtoLens menampilkan beberapa pilihan. Tulisan tipe yang terbaca di badan kendaraan sangat membantu, jadi ambil foto sedekat mungkin. Koreksi Anda diingat di perangkat ini. Tahun yang muncul otomatis adalah tahun acuan harga, bukan tahun produksi. Ketuk label dan pilih tahun sesuai STNK.</p><h3>Harga bekas</h3><p>Dikumpulkan 24 sampai 26 Desember 2026 dari iklan dan pantauan Mobil123, OLX, Moladin, Bisnis.com, VIVA, Suara.com, Otosia, Carlist.my, Mudah.my, CARFAX dan Autotrader. Angkanya harga penawaran, sebagian bisa berupa harga kredit. Kondisi, lokasi, tipe dan jarak tempuh mengubah nilainya. Jika tahun tidak ada di data, harga dikosongkan. Anda bisa mengisinya sendiri.</p><h3>Harga baru</h3><p>'+newRefs.length+' model punya harga OTR Jakarta dari daftar yang terbit sampai Desember 2026. Tanggal tiap daftar tertulis di bagian Sumber. Harga tidak diperbarui otomatis.</p><h3>Privasi</h3><p>Foto dan video diproses di browser. Unduhan awal model sekitar 106 MB. Hanya hasil yang Anda simpan yang masuk ke riwayat lokal. Permintaan kurs ke Frankfurter tidak menyertakan foto.</p><button class="btn" id="testCar">Pindai ulang foto contoh dengan AI</button><p class="links"><a href="licenses/index.txt" target="_blank" rel="noopener">Komponen dan lisensi</a></p>',true)
 }
 sheet.addEventListener("click",async e=>{if(e.target.id==="testCar"){sheet.close();go('pindai');await demo();kind="photo";scanFrame()}})
 $('info').onclick=method
@@ -252,6 +273,12 @@ function exchange(){
  }
 }
 $('fx').onclick=exchange
+function setModel(b,id){
+ if(!b)return
+ if(b.model!==id){delete b.year;delete b.yearConfirmed}
+ b.model=id;b.manual=true;saved=null
+ if(b.emb&&kind!=='demo'&&kind!=='history'&&(modelOf(id).kind||'car')===b.vehicle&&remember(b.emb,id))toast(nameOf(modelOf(id))+' diingat untuk pindaian berikutnya.')
+}
 function openBox(i){
  if(live)pause(false)
  const b=boxes[i];if(!b)return
@@ -259,7 +286,7 @@ function openBox(i){
  const desc=(kind==='demo'||b.example)&&!b.manual?'Label contoh.':b.manual?'Model Anda pilih sendiri.':'Dugaan AI. Periksa lagi modelnya.'
  showDetail(b,{index:i,photo:thumb(b,680,1.85),note:desc+' Cocokkan tahun dan varian dengan STNK.',
   alt:b.alt&&!b.manual?b.alt.filter(id=>id!==b.model).sort((p,q)=>hasPrice(modelOf(q),S.market)-hasPrice(modelOf(p),S.market)).slice(0,7):[],
-  pick:id=>{b.model=id;delete b.year;delete b.yearConfirmed;b.manual=true;saved=null;paint();openBox(i)}})
+  pick:id=>{setModel(b,id);paint();openBox(i)}})
 }
 hooks.changed=()=>{saved=null;paint()}
 hooks.edit=i=>picker(i)
@@ -293,7 +320,7 @@ function picker(i=null,newBox=null,pick=null){
   if(pick){sheet.close();pick(id);return}
   if(filter!=='all'&&filter!==(modelOf(id).kind||'car'))filter='all'
   if(newBox)boxes.push({...newBox,model:id,manual:true})
-  else {if(b.model!==id){delete b.year;delete b.yearConfirmed}Object.assign(b,{model:id,manual:true})}
+  else setModel(b,id)
   saved=null;sheet.close();showTags(true);paint()
  }
 }
@@ -315,6 +342,9 @@ for(const el of [$('rows'),$('markers')]){
  el.onclick=e=>{
   if(e.target.closest('#manualAdd'))return add()
   if(e.target.closest('#retry'))return scanFrame()
+  if(e.target.closest('#toId')){S.market='id';write('market','id');saved=null;paint();return}
+  const pick=e.target.closest('[data-pick]')
+  if(pick&&!(ongoing&&!live)){if(live)pause(false);setModel(boxes[+pick.dataset.i],+pick.dataset.pick);paint();return}
   const target=e.target.closest('[data-i]')
   if(!target||placing)return
   if(ongoing&&!live){toast('Tunggu sampai pemindaian selesai.');return}
@@ -330,6 +360,7 @@ function invalidate(){
  stamp++;ongoing=false;lastTick=0;clearTimeout(runTimer);busy('')
 }
 function stop(){
+ if(kind==='history'){S.market=read('market','id');S.currency=read('currency','IDR')}
  invalidate();requesting++;placing=false;stage.style.cursor=''
  live=false;warning='';saved=null;boxes=[];showTags(true)
  video.pause()
@@ -383,24 +414,29 @@ function engine(){
  }
  return worker
 }
+// Pasar harga tidak memengaruhi dugaan. Bawaan hanya menilai model yang dijual di Indonesia.
+function candidates(){
+ const out={car:[],motor:[]}
+ for(const id of allIds){const c=modelOf(id);if(scope==='all'||id>=EXTRA||c.markets.id||newPrice(c,'id'))out[c.kind||'car'].push(id)}
+ return out
+}
 function scanFrame(){
  if(ongoing||placing||kind==='demo'||kind==='history')return
  const s=source()
- if((s===video&&video.readyState<2)||!capture(frameCanvas,s,live?1280:1450)){
+ if((s===video&&video.readyState<2)||!capture(frameCanvas,s,live?1600:2600)){
   if(live)runTimer=setTimeout(scanFrame,170)
   return
  }
  ongoing=true;warning='';lastTick=performance.now()
  if(!live){saved=null;boxes=[];busy('Mencari kendaraan…');paint()}
  const frame=frameCtx.getImageData(0,0,frameCanvas.width,frameCanvas.height)
- const active=cars.map((c,i)=>c.markets[S.market]?i:null).filter(i=>i!=null)
- const previous=boxes.map(({x,y,w,h,alt,model,color,seen,vehicle,year,yearConfirmed,manual})=>({x,y,w,h,alt,model,color,seen,vehicle,year,yearConfirmed,manual}))
- try{engine().postMessage({frame,active,previous,live,stamp,preferred:filter},[frame.data.buffer])}catch{failModel()}
+ const previous=boxes.map(({thumb,...b})=>b)
+ try{engine().postMessage({frame,pick:candidates(),base:cars.length,learned:samples(),previous,live,stamp,preferred:filter},[frame.data.buffer])}catch{failModel()}
 }
 function pause(analyze=true){
  if(!live)return
  invalidate();live=false;video.pause()
- if(capture(freeze,video,1650)){freeze.hidden=false;video.hidden=true}
+ if(capture(freeze,video,2600)){freeze.hidden=false;video.hidden=true}
  paint()
  if(analyze)scanFrame()
 }
@@ -426,7 +462,7 @@ $('time').oninput=e=>{
 }
 video.onseeked=()=>{
  if(kind==='video'&&!live&&video.paused&&!video.ended){
-  capture(freeze,video,1650);freeze.hidden=false;video.hidden=true
+  capture(freeze,video,2600);freeze.hidden=false;video.hidden=true
   clearTimeout(runTimer);runTimer=setTimeout(scanFrame,200)
  }
 }
@@ -470,7 +506,7 @@ async function startCamera(){
  const ticket=++requesting
  busy('Menunggu izin kamera…')
  try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}}})
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:2560},height:{ideal:1440}}})
   if(ticket!==requesting){stream.getTracks().forEach(t=>t.stop());return}
   stop();kind='camera';photo.hidden=true;video.hidden=false
   video.srcObject=stream
@@ -544,7 +580,7 @@ $('save').onclick=()=>{
  const c=document.createElement('canvas')
  if(!capture(c,source(),850))return
  let id=Date.now()
- const r={id,image:c.toDataURL('image/jpeg',.8),boxes:shown().map(({thumb,...b})=>({...b,example:kind==='demo'||!!b.example})),market:S.market,currency:S.currency,total:$('sum').querySelector('strong').textContent}
+ const r={id,image:c.toDataURL('image/jpeg',.8),boxes:shown().map(({thumb,emb,odds,sure,seen,...b})=>({...b,example:kind==='demo'||!!b.example})),market:S.market,currency:S.currency,total:$('sum').querySelector('strong').textContent}
  const rs=[r,...records]
  if(!write('records',rs)){toast('Penyimpanan penuh atau dibatasi. Hapus sebagian riwayat lalu coba lagi.');return}
  records=rs;saved=id;results();toast('Tersimpan di Riwayat pada perangkat ini.')
@@ -603,7 +639,7 @@ function watchUpdate(reg){
 const swReady='serviceWorker' in navigator?navigator.serviceWorker.register('./sw.js').then(watchUpdate).then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null)
 async function offlineSetup(){
  if(live)pause(false)
- modal('Gunakan offline','<p>Simpan katalog dan halaman terlebih dahulu. Untuk kamera offline, simpan model pengenal sekitar 79 MB juga. Penyimpanan dapat dibersihkan oleh iOS.</p><div id="offlineStatus" role="status" class="well">Memeriksa penyimpanan…</div><div class="stack gap"><button id="saveCatalog" class="btn primary">Simpan katalog</button><button id="saveVision" class="btn">Simpan katalog dan model kamera</button></div>')
+ modal('Gunakan offline','<p>Simpan katalog dan halaman terlebih dahulu. Untuk kamera offline, simpan model pengenal sekitar 106 MB juga. Penyimpanan dapat dibersihkan oleh iOS.</p><div id="offlineStatus" role="status" class="well">Memeriksa penyimpanan…</div><div class="stack gap"><button id="saveCatalog" class="btn primary">Simpan katalog</button><button id="saveVision" class="btn">Simpan katalog dan model kamera</button></div>')
  const status=$('offlineStatus'),reg=await swReady
  if(!reg||!reg.active){status.textContent='Penyimpanan offline tidak tersedia pada browser ini. Buka di Safari.';return}
  const cacheTask=async(full)=>{
